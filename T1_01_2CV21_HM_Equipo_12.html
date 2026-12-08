@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Antecedentes y fundamentos de la multimedia</title>
+
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/docs.css">
+</head>
+
+<body>
+
+    <script src="js/tema.js"></script>
+
+    <div id="fondo-vanta" aria-hidden="true"></div>
+
+    <header id="inicio" class="header-portal">
+        <div class="encabezado-contenido">
+            <a href="index.html" class="marca-mtc" aria-label="MTC - Inicio">
+                <img src="img/LogoActualizado.png" alt="Logo MTC" class="logo-portal">
+                <h1 class="solo-lectores">MTC</h1>
+                <span class="nombre-marca">Multimedia, tecnología y ciencia</span>
+            </a>
+
+            <nav class="menu" aria-label="Navegación principal">
+                <a href="inicio.html">Inicio</a>
+                <details class="menu-desplegable">
+                    <summary>Trabajos</summary>
+                    <div class="submenu">
+                        <a href="primerUnidad.html">1er Unidad</a>
+                        <a href="segundaUnidad.html">2da Unidad</a>
+                        <a href="tercerUnidad.html">3er Unidad</a>
+                    </div>
+                </details>
+                <a href="himnoIpn.html">Himno del IPN</a>
+                <a href="AcercaDe.html">Acerca de</a>
+
+                <div class="toggle-switch">
+                    <label class="switch-label">
+                        <input type="checkbox" class="checkbox" id="boton-tema"
+                               aria-label="Cambiar a modo claro" role="switch">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="selector-idioma">
+                    <button type="button" data-idioma="es" class="idioma-activo">ES</button>
+                    <span>|</span>
+                    <button type="button" data-idioma="en">EN</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <article class="documento">
+            <header class="documento-portada">
+                <p class="documento-etiqueta">Unidad 1.1</p>
+                <h2>Antecedentes y fundamentos de la multimedia</h2>
+            </header>
+
+            <nav id="indice" class="documento-indice" aria-label="Índice del documento">
+                <h2>Índice</h2>
+                <ol>
+                    <li><a href="#introduccion">Introducción</a></li>
+                    <li><a href="#concepto-de-multimedia">Concepto de multimedia</a></li>
+                    <li><a href="#antecedentes-de-la-multimedia">Antecedentes de la multimedia</a></li>
+                    <li><a href="#del-memex-a-la-world-wide-web">Del Memex a la World Wide Web</a></li>
+                    <li><a href="#elementos-fundamentales">Elementos fundamentales de la multimedia</a></li>
+                    <li><a href="#interactividad-hipertexto-hipermedia">Interactividad, hipertexto e hipermedia</a></li>
+                    <li><a href="#fundamentos-cognitivos">Fundamentos cognitivos del aprendizaje multimedia</a></li>
+                    <li><a href="#conclusion">Conclusión</a></li>
+                    <li><a href="#fuentes">Bibliografía</a></li>
+                </ol>
+            </nav>
+
+            <section id="introduccion">
+                <h2>Introducción</h2>
+                <p>La multimedia forma parte de la vida cotidiana: está presente en las páginas web, las aplicaciones móviles, los videojuegos, los materiales educativos y la publicidad. Su característica principal es que combina distintos medios, como texto, imagen, sonido, animación y video, dentro de un mismo producto, y en muchos casos permite que el usuario decida cómo recorrerlo. Para quienes estudian informática, comprenderla no solo implica saber manejar herramientas, sino conocer de dónde surge y qué principios la sostienen.</p>
+                <p>En este trabajo se presenta primero el concepto de multimedia. Después se revisan sus antecedentes artísticos y tecnológicos, desde las primeras ideas sobre la unión de las artes hasta el Memex, el hipertexto y la World Wide Web. Finalmente se explican sus fundamentos: los elementos que la componen, la interactividad y la hipermedia, y las bases cognitivas que orientan su diseño.</p>
+            </section>
+
+            <section id="concepto-de-multimedia">
+                <h2>Concepto de multimedia</h2>
+                <p>El término multimedia se emplea para describir la presentación de información mediante varios medios combinados, como texto, imágenes, animaciones, audio y video, a la que se accede a través de distintas interfaces y mecanismos de interacción entre personas y máquinas (Dimoulas, 2020). En una definición muy difundida, Vaughan (2014) señala que se trata de cualquier combinación de texto, arte gráfico, sonido, animación y video entregada por computadora u otro medio electrónico; cuando el usuario puede controlar qué elementos se presentan y en qué momento, se habla de multimedia interactiva.</p>
+                <p>En el ámbito educativo, Salinas (1996) retoma a Bartolomé para explicar que la multimedia consiste en integrar dos o más medios de comunicación que el usuario puede controlar o manipular mediante una computadora. El mismo autor observa que la idea no es del todo nueva, pues antes la palabra se utilizaba para referirse a presentaciones de diapositivas con audio y a paquetes didácticos que reunían distintos materiales.</p>
+                <p>Estas definiciones coinciden en que no basta con reunir varios medios: deben estar integrados de forma coherente para comunicar un mensaje. La computadora cumple el papel de plataforma común, ya que permite representar en formato digital recursos que antes requerían soportes y equipos separados, y además hace posible que la persona intervenga en la forma de consultarlos.</p>
+            </section>
+
+            <section id="antecedentes-de-la-multimedia">
+                <h2>Antecedentes de la multimedia</h2>
+                <p>La combinación de distintas formas de expresión es anterior a la computadora. Packer y Jordan (2001) ubican una de las raíces conceptuales de la multimedia en las ideas que el compositor Richard Wagner expuso en 1849 sobre la obra de arte total, en la que música, teatro y artes visuales se unían en una sola experiencia. Durante el siglo XX, el cine, la televisión y diversas vanguardias artísticas continuaron explorando la mezcla de imagen, sonido y acción.</p>
+                <p>En la década de 1960 aparecen los nombres actuales. El artista Dick Higgins propuso el concepto de intermedia para referirse a obras que fusionaban varios medios y, en 1966, el cantante y artista Bob Goldstein utilizó la palabra multimedia para promocionar un espectáculo en Southampton, Nueva York (Dimoulas, 2020). En ese momento el término pertenecía al mundo del arte y del entretenimiento, no al de la informática.</p>
+                <p>Con el paso de los años, los avances tecnológicos trasladaron el concepto a la computación. Salinas (1996) atribuye el desarrollo de la multimedia informática a la evolución del software (hipertexto, hipermedia, sistemas de autor y técnicas de compresión), del hardware (en especial los discos ópticos de gran capacidad) y de los periféricos que facilitaron la interacción. Gracias a ello fue posible almacenar, procesar y reproducir en un mismo equipo grandes cantidades de texto, imagen, audio y video.</p>
+            </section>
+
+            <section id="del-memex-a-la-world-wide-web">
+                <h2>Del Memex a la World Wide Web</h2>
+                <p>Un antecedente fundamental de la multimedia interactiva es la forma no lineal de organizar la información. En 1945, Vannevar Bush publicó el artículo As we may think, donde describió el Memex, un dispositivo imaginado para almacenar documentos en microfilme y relacionarlos mediante rutas de asociación, de manera parecida a como la mente enlaza ideas (Bush, 1945). Aunque nunca se construyó, se le considera el precursor de los sistemas de hipertexto (Nielsen, 1995).</p>
+                <p>Veinte años después, Theodor Nelson planteó una estructura de archivos capaz de manejar información compleja y cambiante, y en ese trabajo introdujo el término hipertexto (Nelson, 1965). Su proyecto, conocido como Xanadú, buscaba conectar documentos mediante enlaces. Por su parte, Douglas Engelbart y su equipo del Stanford Research Institute presentaron en 1968 el sistema NLS, un entorno interactivo con pantallas pensado para apoyar el trabajo intelectual (Engelbart y English, 1968), en una demostración en la que también se dio a conocer el uso del ratón.</p>
+                <p>En 1978, investigadores del MIT desarrollaron el Aspen Movie Map, que permitía recorrer de forma virtual las calles de la ciudad de Aspen a partir de imágenes grabadas en videodisco, y que suele citarse como uno de los primeros sistemas hipermedia. En 1987, Apple comenzó a distribuir HyperCard con sus computadoras Macintosh, lo que acercó la creación de contenidos enlazados a usuarios sin grandes conocimientos de programación (Nielsen, 1995).</p>
+                <p>El paso decisivo hacia el alcance global ocurrió en 1989, cuando Tim Berners-Lee propuso en el CERN un sistema de hipertexto distribuido para administrar la información de la organización (Berners-Lee, 1989). Esa propuesta dio origen a la World Wide Web. Con la aparición del navegador Mosaic en 1993, la Web se popularizó (Nielsen, 1995) y con el tiempo se convirtió en el principal medio de distribución de contenidos multimedia.</p>
+            </section>
+
+            <section id="elementos-fundamentales">
+                <h2>Elementos fundamentales de la multimedia</h2>
+                <p>De acuerdo con Vaughan (2014), los bloques con los que se construye un proyecto multimedia son cinco: texto, imagen, sonido, animación y video. Cada uno aporta algo distinto y su selección debe responder al objetivo de la aplicación.</p>
+                <p>El texto permite expresar ideas con precisión, identificar secciones y orientar la navegación. La imagen, ya sea en mapa de bits o vectorial, representa de forma visual objetos, datos y relaciones que serían difíciles de describir solo con palabras. El sonido incluye la voz, la música y los efectos; sirve para narrar, ambientar o avisar al usuario de que ocurrió una acción.</p>
+                <p>La animación genera la sensación de movimiento a partir de una secuencia de imágenes y resulta útil para mostrar procesos o cambios en el tiempo. El video registra o reproduce imágenes en movimiento, por lo general acompañadas de audio, y aporta realismo, aunque suele exigir más capacidad de almacenamiento y transmisión que los demás elementos.</p>
+                <p>Además de los medios, una aplicación multimedia necesita un equipo capaz de procesarlos, un software que los integre y una estructura que indique cómo se relacionan. Por eso su desarrollo combina conocimientos de informática, diseño y comunicación.</p>
+            </section>
+
+            <section id="interactividad-hipertexto-hipermedia">
+                <h2>Interactividad, hipertexto e hipermedia</h2>
+                <p>La interactividad es la posibilidad de que el usuario decida y seleccione la tarea que desea realizar, rompiendo la estructura lineal de la información (Belloch, s. f.). Gracias a ella la persona deja de ser solo espectadora. Un proyecto sin control del usuario se considera lineal, mientras que uno que permite navegar libremente es no lineal.</p>
+                <p>El hipertexto es una red de unidades de texto conectadas por enlaces que permite una lectura no secuencial. Cuando esos nodos incluyen, además de texto, gráficos, sonido, animación o video, se habla de hipermedia (Belloch, s. f.; Salinas, 1996). En otras palabras, la hipermedia une la variedad de medios de la multimedia con la navegación propia del hipertexto.</p>
+                <p>Según la forma de navegar, las aplicaciones multimedia pueden tener una estructura lineal, jerárquica o reticular. Según su finalidad, pueden ser informativas, como las enciclopedias y los diccionarios, o formativas, como los tutoriales y las simulaciones (Belloch, s. f.).</p>
+                <p>Desde una perspectiva más amplia, Packer y Jordan (2001) identifican cinco rasgos de la multimedia digital: integración de formas artísticas y tecnología, interactividad, hipermedia, inmersión y narratividad. Estos rasgos ayudan a entender su relación con desarrollos posteriores, como los videojuegos y la realidad virtual.</p>
+            </section>
+
+            <section id="fundamentos-cognitivos">
+                <h2>Fundamentos cognitivos del aprendizaje multimedia</h2>
+                <p>La multimedia también tiene fundamentos en la psicología del aprendizaje. Mayer y Fiorella (2021) parten de la hipótesis de que las personas pueden aprender con mayor profundidad a partir de palabras e imágenes que solo con palabras. Sin embargo, este beneficio no aparece de manera automática, sino que depende de que el material se diseñe tomando en cuenta cómo funciona la mente.</p>
+                <p>La teoría cognitiva del aprendizaje multimedia de Mayer (2020) se apoya en tres supuestos. El primero es que existen canales separados para procesar la información visual y la auditiva o verbal. El segundo es que cada canal tiene una capacidad limitada. El tercero es que aprender requiere un procesamiento activo, en el que la persona selecciona la información relevante, la organiza y la integra con lo que ya sabe.</p>
+                <p>De estos supuestos se derivan principios de diseño. El principio de coherencia recomienda eliminar el material que no aporta al objetivo; el de señalización, destacar la información esencial; el de contigüidad, presentar juntas, en espacio y tiempo, las palabras y las imágenes relacionadas; y el de segmentación, dividir la explicación en partes que el usuario pueda seguir a su ritmo (Mayer, 2020). Estos principios muestran que agregar más medios no siempre mejora la comunicación.</p>
+            </section>
+
+            <section id="conclusion">
+                <h2>Conclusión</h2>
+                <p>Después de revisar el tema, se puede decir que la multimedia no nació de un solo invento. Es el resultado de ideas artísticas sobre la unión de distintos lenguajes y de investigaciones en informática sobre cómo organizar y relacionar la información. El Memex, el hipertexto, el sistema NLS y la World Wide Web muestran un avance gradual hacia contenidos que el usuario puede explorar a su manera.</p>
+                <p>También queda claro que sus fundamentos van más allá de juntar texto, imagen, sonido, animación y video. La interactividad y la hipermedia cambian el papel de la persona, que puede elegir su recorrido, y los estudios sobre el aprendizaje indican que cada medio debe tener una razón para estar ahí, porque la atención y la memoria tienen límites.</p>
+                <p>Lo que más me queda de este tema es que una buena aplicación multimedia no es la que tiene más recursos, sino la que los usa con intención. Conocer sus antecedentes y fundamentos ayuda a tomar mejores decisiones al momento de planear y desarrollar un proyecto.</p>
+            </section>
+
+            <section id="fuentes">
+                <h2>Fuentes bibliográficas</h2>
+                <ul class="referencias">
+                    <li>Belloch Ortí, C. (s. f.). Aplicaciones multimedia interactivas: clasificación. Unidad de Tecnología Educativa, Universidad de Valencia.
+                        <a href="https://www.uv.es/bellochc/pdf/pwtic3.pdf" target="_blank" rel="noopener">https://www.uv.es/bellochc/pdf/pwtic3.pdf</a>
+                    </li>
+                    <li>Berners-Lee, T. (1989). Information management: A proposal. CERN.
+                        <a href="https://www.w3.org/History/1989/proposal" target="_blank" rel="noopener">https://www.w3.org/History/1989/proposal</a>
+                    </li>
+                    <li>Bush, V. (1945, julio). As we may think. The Atlantic Monthly, 176 (1), 101–108.</li>
+                    <li>Dimoulas, C. A. (2020). Multimedia. En The SAGE international encyclopedia of mass media and society (pp. 1140–1143). SAGE Publications.
+                        <a href="https://doi.org/10.4135/9781483375519.n434" target="_blank" rel="noopener">https://doi.org/10.4135/9781483375519.n434</a>
+                    </li>
+                    <li>Engelbart, D. C., &amp; English, W. K. (1968). A research center for augmenting human intellect. AFIPS Conference Proceedings, 33, 395–410.
+                        <a href="https://dougengelbart.org/content/view/140" target="_blank" rel="noopener">https://dougengelbart.org/content/view/140</a>
+                    </li>
+                    <li>Mayer, R. E. (2020). Multimedia learning (3.ª ed.). Cambridge University Press.
+                        <a href="https://doi.org/10.1017/9781316941355" target="_blank" rel="noopener">https://doi.org/10.1017/9781316941355</a>
+                    </li>
+                    <li>Mayer, R. E., &amp; Fiorella, L. (2021). Introduction to multimedia learning. En R. E. Mayer &amp; L. Fiorella (Eds.), The Cambridge handbook of multimedia learning (3.ª ed., pp. 3–16). Cambridge University Press.
+                        <a href="https://doi.org/10.1017/9781108894333.003" target="_blank" rel="noopener">https://doi.org/10.1017/9781108894333.003</a>
+                    </li>
+                    <li>Nelson, T. H. (1965). Complex information processing: A file structure for the complex, the changing and the indeterminate. En Proceedings of the 1965 20th National Conference (pp. 84–100). Association for Computing Machinery.
+                        <a href="https://doi.org/10.1145/800197.806036" target="_blank" rel="noopener">https://doi.org/10.1145/800197.806036</a>
+                    </li>
+                    <li>Nielsen, J. (1995). Multimedia and hypertext: The Internet and beyond. Morgan Kaufmann.
+                        <a href="https://www.nngroup.com/papers/hypertext-history/" target="_blank" rel="noopener">https://www.nngroup.com/papers/hypertext-history/</a>
+                    </li>
+                    <li>Packer, R., &amp; Jordan, K. (Eds.). (2001). Multimedia: From Wagner to virtual reality. W. W. Norton.</li>
+                    <li>Salinas, J. M. (1996, 2–4 de mayo). Multimedia en los procesos de enseñanza-aprendizaje: elementos de discusión [Ponencia]. Encuentro de Computación Educativa, Santiago, Chile.
+                        <a href="https://www.um.es/innova/OCW/diseno_y_evaluacion_materiales_didacticos/mpaz/utilidades/pdf/gte20.pdf" target="_blank" rel="noopener">https://www.um.es/innova/OCW/diseno_y_evaluacion_materiales_didacticos/mpaz/utilidades/pdf/gte20.pdf</a>
+                    </li>
+                    <li>Vaughan, T. (2014). Multimedia: Making it work (9.ª ed.). McGraw-Hill.</li>
+                </ul>
+            </section>
+        </article>
+
+        <a class="boton-indice" href="#indice" aria-label="Volver al índice">↑ Índice</a>
+    </main>
+
+    <footer class="footer-mtc">
+        <div class="footer-contenido">
+            <img src="img/EscudoActualizado.png" alt="IPN" class="escudo-footer">
+            <div class="footer-informacion">
+                <h3>MTC</h3>
+                <p>Multimedia, Tecnología y Ciencia</p>
+                <p>Proyecto de Herramientas Multimedia 2CV21</p>
+            </div>
+        </div>
+        <div class="footer-inferior">
+            <p>© 2026 MTC. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="js/vanta/three.min.js"></script>
+    <script src="js/vanta/vanta.net.min.js"></script>
+    <script src="js/fondo-vanta.js"></script>
+    <script src="js/idioma.js"></script>
+</body>
+</html>

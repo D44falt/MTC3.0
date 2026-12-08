@@ -1,0 +1,410 @@
+/* Conserva la altura de pantalla y reserva el espacio del encabezado invisible. */
+:root body.pagina-bienvenida {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+    padding-top: 0;
+}
+
+/* El encabezado común ocupa su espacio, pero permanece invisible en la portada. */
+.pagina-bienvenida .encabezado-secundario {
+    min-height: 28px;
+    justify-content: center;
+    padding: 0 16px;
+    visibility: hidden;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.pagina-bienvenida .encabezado-secundario h1 {
+    font-size: clamp(18px, 3vh, 24px);
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+}
+
+.pagina-bienvenida .encabezado-secundario p {
+    color: var(--mtc-texto-secundario);
+    font-size: 12px;
+    line-height: 1.3;
+}
+
+/* Centra el contenido principal y organiza la presentación junto al equipo. */
+.pagina-bienvenida .contenedor-bienvenida {
+    display: flex;
+    flex: 1;
+    width: 100%;
+    max-width: 1180px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 auto;
+    padding: 10px 20px;
+}
+
+.pagina-bienvenida .bienvenida {
+    display: grid;
+    grid-template-columns: minmax(180px, 0.8fr) minmax(0, 1.4fr);
+    align-items: center;
+    gap: clamp(24px, 4vw, 56px);
+    width: 100%;
+    max-width: 1100px;
+    margin: 0;
+    padding: clamp(24px, 4vw, 48px);
+    color: var(--mtc-texto);
+    text-align: left;
+    background: var(--mtc-superficie);
+    border: 1px solid var(--mtc-borde);
+    border-radius: 18px;
+    box-shadow: var(--mtc-sombra);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.pagina-bienvenida .integrantes {
+    width: 100%;
+    max-width: 1100px;
+    padding: 16px 20px;
+    text-align: center;
+    background: var(--mtc-superficie);
+    border: 1px solid var(--mtc-borde);
+    border-radius: 14px;
+    box-shadow: var(--mtc-sombra);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.pagina-bienvenida .integrantes h2 {
+    margin-bottom: 12px;
+    color: var(--mtc-texto);
+    font-size: 22px;
+    line-height: 1.2;
+}
+
+/* Presenta a los integrantes en tarjetas uniformes y con imágenes circulares. */
+:root body.pagina-bienvenida .tarjetas-integrantes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    margin: 0;
+}
+
+:root body.pagina-bienvenida .tarjeta-integrante {
+    display: flex;
+    width: auto;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 12px;
+    background: var(--mtc-superficie-secundaria);
+    border: 1px solid var(--mtc-borde);
+    border-radius: 10px;
+    text-align: center;
+}
+
+:root body.pagina-bienvenida .tarjeta-integrante h3 {
+    margin: 0;
+    color: var(--mtc-texto);
+    font-size: 16px;
+    line-height: 1.2;
+}
+
+:root body.pagina-bienvenida .foto-integrante img {
+    display: block;
+    width: min(180px, 22vh, 24vw);
+    height: min(180px, 22vh, 24vw);
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Mantiene visibles el logotipo y la jerarquía del mensaje principal. */
+.pagina-bienvenida .logo-portada {
+    display: block;
+    width: clamp(180px, 24vw, 300px);
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+}
+
+.pagina-bienvenida .bienvenida .titulo-bienvenida {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 0 10px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: #191E1B;
+    font-size: clamp(36px, 4vw, 56px);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+}
+
+:root body.pagina-bienvenida .bienvenida .titulo-bienvenida {
+    color: #FFFFFF;
+}
+
+.pagina-bienvenida .bienvenida .nombre-mtc {
+    margin: 0 0 16px;
+    color: var(--mtc-acento);
+    font-size: clamp(18px, 2vw, 22px);
+    font-weight: 600;
+}
+
+.pagina-bienvenida .contenido-bienvenida > p:not(.nombre-mtc) {
+    max-width: 680px;
+    margin: 0 0 20px;
+    color: var(--mtc-texto-secundario);
+    font-size: clamp(16px, 1.6vw, 18px);
+    line-height: 1.65;
+}
+
+.pagina-bienvenida .btn-iniciar {
+    display: inline-block;
+    padding: 1.3em 2.5em;
+    border: 0;
+    border-radius: 45px;
+    background: #000000;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-decoration: none;
+    text-transform: uppercase;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.pagina-bienvenida .btn-iniciar:hover {
+    transform: translateY(-5px);
+    background: #23C483;
+    color: #000000;
+    box-shadow: 0 15px 20px rgba(46, 229, 157, 0.3);
+}
+
+.pagina-bienvenida .btn-iniciar:active {
+    transform: translateY(-1px);
+}
+
+.pagina-bienvenida .btn-iniciar:focus-visible {
+    outline: 2px solid #23C483;
+    outline-offset: 4px;
+}
+
+.pagina-bienvenida > footer {
+    justify-content: center;
+    gap: 4px 18px;
+    padding: 8px 16px;
+    background: #191E1B;
+    color: #E9EEE9;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.pagina-bienvenida > footer p {
+    margin: 0;
+}
+
+/* Reduce tamaños y espacios para que el contenido quepa en pantallas compactas. */
+@media (max-width: 520px) {
+    .pagina-bienvenida .encabezado-secundario {
+        padding: 0 12px;
+    }
+
+    .pagina-bienvenida .contenedor-bienvenida {
+        gap: 8px;
+        padding: 6px 12px;
+    }
+
+    .pagina-bienvenida .bienvenida {
+        grid-template-columns: minmax(88px, 0.55fr) minmax(0, 1.45fr);
+        gap: 10px;
+        padding: 14px 12px;
+        text-align: center;
+    }
+
+    .pagina-bienvenida .bienvenida .titulo-bienvenida {
+        margin-right: auto;
+        margin-left: auto;
+        padding: 4px 6px;
+        font-size: clamp(22px, 6vw, 28px);
+        line-height: 1.05;
+    }
+
+    .pagina-bienvenida .logo-portada {
+        width: clamp(88px, 26vw, 130px);
+    }
+
+    .pagina-bienvenida .bienvenida .nombre-mtc {
+        margin-bottom: 8px;
+        font-size: 14px;
+    }
+
+    .pagina-bienvenida .contenido-bienvenida > p:not(.nombre-mtc) {
+        margin-right: auto;
+        margin-left: auto;
+        margin-bottom: 10px;
+        font-size: 13px;
+        line-height: 1.35;
+    }
+
+    .pagina-bienvenida .btn-iniciar {
+        padding: 0.9em 1.6em;
+        font-size: 11px;
+        letter-spacing: 1.5px;
+    }
+
+    .pagina-bienvenida .integrantes {
+        padding: 10px 12px;
+    }
+
+    .pagina-bienvenida .integrantes h2 {
+        margin-bottom: 8px;
+        font-size: 18px;
+    }
+
+    :root body.pagina-bienvenida .tarjetas-integrantes {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    :root body.pagina-bienvenida .tarjeta-integrante {
+        gap: 4px;
+        padding: 6px 3px;
+    }
+
+    :root body.pagina-bienvenida .foto-integrante img {
+        width: clamp(62px, 18vw, 82px);
+        height: clamp(62px, 18vw, 82px);
+    }
+
+    :root body.pagina-bienvenida .tarjeta-integrante h3 {
+        font-size: 10px;
+    }
+
+    .pagina-bienvenida > footer {
+        gap: 2px 10px;
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+}
+
+/* Reduce los elementos sin ocultar contenido en móviles pequeños y bajos. */
+@media (max-width: 360px) and (max-height: 600px) {
+    .pagina-bienvenida .contenedor-bienvenida {
+        gap: 6px;
+        padding: 4px 8px;
+    }
+
+    .pagina-bienvenida .bienvenida {
+        gap: 6px;
+        padding: 10px 8px;
+    }
+
+    .pagina-bienvenida .bienvenida .titulo-bienvenida {
+        padding: 3px 4px;
+        font-size: clamp(17px, 5.6vw, 20px);
+    }
+
+    .pagina-bienvenida .logo-portada {
+        width: clamp(70px, 24vw, 88px);
+    }
+
+    .pagina-bienvenida .bienvenida .nombre-mtc {
+        margin-bottom: 5px;
+        font-size: 11px;
+    }
+
+    .pagina-bienvenida .contenido-bienvenida > p:not(.nombre-mtc) {
+        margin-bottom: 6px;
+        font-size: 11px;
+        line-height: 1.2;
+    }
+
+    .pagina-bienvenida .btn-iniciar {
+        padding: 0.75em 1.1em;
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .pagina-bienvenida .integrantes {
+        padding: 8px 6px;
+    }
+
+    .pagina-bienvenida .integrantes h2 {
+        margin-bottom: 6px;
+        font-size: 16px;
+    }
+
+    :root body.pagina-bienvenida .tarjetas-integrantes {
+        gap: 4px;
+    }
+
+    :root body.pagina-bienvenida .tarjeta-integrante {
+        gap: 3px;
+        padding: 5px 2px;
+    }
+
+    :root body.pagina-bienvenida .foto-integrante img {
+        width: clamp(46px, 15vw, 56px);
+        height: clamp(46px, 15vw, 56px);
+    }
+
+    :root body.pagina-bienvenida .tarjeta-integrante h3 {
+        font-size: 9px;
+    }
+
+    .pagina-bienvenida > footer {
+        gap: 2px 8px;
+        padding: 4px 8px;
+        font-size: 10px;
+    }
+}
+
+/* Ajusta el contenido en pantallas bajas sin cambiar el diseño de escritorio. */
+@media (max-height: 800px) and (min-width: 521px) {
+    .pagina-bienvenida .encabezado-secundario {
+        padding: 0 12px;
+    }
+
+    .pagina-bienvenida .contenedor-bienvenida {
+        gap: 8px;
+        padding: 6px 16px;
+    }
+
+    .pagina-bienvenida .bienvenida {
+        padding: 18px 24px;
+    }
+
+    .pagina-bienvenida .logo-portada {
+        width: clamp(180px, 22vw, 250px);
+    }
+
+    .pagina-bienvenida .bienvenida .titulo-bienvenida {
+        font-size: clamp(32px, 4vw, 48px);
+    }
+
+    .pagina-bienvenida .bienvenida .nombre-mtc {
+        margin-bottom: 10px;
+    }
+
+    .pagina-bienvenida .contenido-bienvenida > p:not(.nombre-mtc) {
+        margin-bottom: 12px;
+        font-size: 15px;
+        line-height: 1.45;
+    }
+
+    .pagina-bienvenida .integrantes {
+        padding: 12px 16px;
+    }
+
+    :root body.pagina-bienvenida .tarjeta-integrante {
+        gap: 10px;
+        padding: 12px 8px;
+    }
+
+    .pagina-bienvenida > footer {
+        padding: 5px 12px;
+    }
+}

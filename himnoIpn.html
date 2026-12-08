@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Himno del IPN - MTC</title>
+
+    <link rel="stylesheet" href="css/estilos.css">
+
+    <link rel="stylesheet" href="css/himno.css">
+</head>
+
+<body>
+
+    <script src="js/tema.js"></script>
+
+    <!-- Fondo animado -->
+    <div id="fondo-vanta" aria-hidden="true"></div>
+
+    <!-- =========================
+         ENCABEZADO
+    ========================== -->
+
+    <header id="inicio" class="header-portal">
+
+        <div class="encabezado-contenido">
+
+            <a href="index.html" class="marca-mtc" aria-label="MTC - Inicio">
+
+                <img src="img/LogoActualizado.png"
+                     alt="Logo MTC"
+                     class="logo-portal">
+
+                <h1 class="solo-lectores">MTC</h1>
+
+                <span class="nombre-marca">
+                    Multimedia, tecnología y ciencia
+                </span>
+
+            </a>
+
+            <!-- =========================
+                 MENÚ
+            ========================== -->
+
+            <nav class="menu" aria-label="Navegación principal">
+
+                <a href="inicio.html">
+                    Inicio
+                </a>
+
+                <details class="menu-desplegable">
+
+                    <summary>Trabajos</summary>
+
+                    <div class="submenu">
+                        <a href="primerUnidad.html">1er Parcial</a>
+                        <a href="segundaUnidad.html">2do Parcial</a>
+                        <a href="tercerUnidad.html">3er Parcial</a>
+                    </div>
+
+                </details>
+
+                <a href="himnoIpn.html">
+                    Himno del IPN
+                </a>
+
+                <a href="AcercaDe.html">
+                    Acerca de
+                </a>
+
+                <!-- INTERRUPTOR DE TEMA -->
+                <div class="toggle-switch">
+
+                    <label class="switch-label">
+
+                        <input type="checkbox"
+                               class="checkbox"
+                               id="boton-tema"
+                               aria-label="Cambiar a modo claro"
+                               role="switch">
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+                <!-- SELECTOR DE IDIOMA -->
+                <div class="selector-idioma">
+
+                    <button type="button"
+                            data-idioma="es"
+                            class="idioma-activo">
+                        ES
+                    </button>
+
+                    <span>|</span>
+
+                    <button type="button" data-idioma="en">
+                        EN
+                    </button>
+
+                </div>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         CONTENIDO PRINCIPAL
+    ========================== -->
+
+    <main class="contenedor">
+
+        <!-- =========================
+             HIMNO DEL IPN
+        ========================== -->
+
+        <section class="seccion himno">
+
+            <!-- ENCABEZADO DEL HIMNO -->
+            <div class="encabezado-himno">
+
+                <img src="img/EscudoActualizado.png"
+                     alt="Escudo del Instituto Politécnico Nacional"
+                     class="escudo-ipn">
+
+                <h2>
+                    Himno del Instituto Politécnico Nacional
+                </h2>
+
+            </div>
+
+            <p>
+                En esta sección se podrá escuchar el Himno del
+                Instituto Politécnico Nacional.
+            </p>
+
+
+            <!-- =========================
+                 AUDIO
+            ========================== -->
+
+            <div class="audio-himno">
+
+                <h3>Audio del Himno</h3>
+
+                <audio id="audio-himno" controls preload="metadata">
+
+                    <source src="audio/himnoIPN.mp3" type="audio/mpeg">
+
+                    Tu navegador no puede reproducir este audio.
+
+                </audio>
+
+            </div>
+
+
+            <!-- =========================
+                 LETRA
+            ========================== -->
+
+            <div class="letra-himno">
+
+                <h3>Letra del Himno</h3>
+
+                <div id="letra-sync" class="letra-sync" tabindex="0" aria-label="Letra del himno sincronizada con el audio"></div>
+
+                <p id="aviso-sync" class="aviso-sync">Toca una línea para ir a ese momento del himno.</p>
+
+                <noscript>
+                    <p>Activa JavaScript para ver la letra sincronizada con el audio.</p>
+                </noscript>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         PIE DE PÁGINA
+    ========================== -->
+
+    <footer class="footer-mtc">
+
+        <div class="footer-contenido">
+
+            <img src="img/EscudoActualizado.png"
+                 alt="Escudo del IPN"
+                 class="escudo-footer">
+
+            <div class="footer-informacion">
+
+                <h3>MTC</h3>
+
+                <p>Multimedia, Tecnología y Ciencia</p>
+
+                <p>Proyecto escolar</p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-inferior">
+
+            <p>© 2026 MTC. Todos los derechos reservados.</p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================
+         FONDO ANIMADO VANTA
+    ========================== -->
+
+    <script src="js/vanta/three.min.js"></script>
+    <script src="js/vanta/vanta.net.min.js"></script>
+    <script src="js/fondo-vanta.js"></script>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+
+    <script src="js/idioma.js"></script>
+
+
+
+    <!-- Letra sincronizada -->
+    <script src="js/himno.js"></script>
+
+    <!-- MENÚ DESPLEGABLE DE TRABAJOS -->
+    <script>
+
+        (() => {
+
+            const menu = document.querySelector(".menu-desplegable");
+
+            if (!menu) return;
+
+            document.addEventListener("click", (e) => {
+
+                if (!menu.contains(e.target) || e.target.closest(".submenu a")) {
+                    menu.open = false;
+                }
+
+            });
+
+            document.addEventListener("keydown", (e) => {
+
+                if (e.key === "Escape" && menu.open) {
+
+                    menu.open = false;
+
+                    menu.querySelector("summary").focus();
+
+                }
+
+            });
+
+        })();
+
+    </script>
+
+</body>
+
+</html>

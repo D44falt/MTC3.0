@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MTC - Portal Multimedia</title>
+
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+    <script src="js/tema.js"></script>
+
+    <!-- Fondo animado -->
+    <div id="fondo-vanta" aria-hidden="true"></div>
+
+
+    <!-- =========================
+         ENCABEZADO
+    ========================== -->
+
+    <header id="inicio" class="header-portal">
+
+        <div class="encabezado-contenido">
+
+            <a href="index.html" class="marca-mtc" aria-label="MTC - Inicio">
+
+                <img src="img/LogoActualizado.png"
+                     alt="Logo MTC"
+                     class="logo-portal">
+
+                <h1 class="solo-lectores">MTC</h1>
+
+                <span class="nombre-marca">
+                    Multimedia, tecnología y ciencia
+                </span>
+
+            </a>
+
+
+            <!-- MENÚ PRINCIPAL -->
+
+            <nav class="menu" aria-label="Navegación principal">
+
+                <a href="inicio.html">
+                    Inicio
+                </a>
+
+
+                <!-- MENÚ DESPLEGABLE DE TRABAJOS -->
+
+                <details class="menu-desplegable">
+
+                    <summary>Trabajos</summary>
+
+                    <div class="submenu">
+
+                        <a href="primerUnidad.html">
+                            1er Parcial
+                        </a>
+
+                        <a href="segundaUnidad.html">
+                            2do Parcial
+                        </a>
+
+                        <a href="tercerUnidad.html">
+                            3er Parcial
+                        </a>
+
+                    </div>
+
+                </details>
+
+
+                <a href="himnoIpn.html">
+                    Himno del IPN
+                </a>
+
+                <a href="AcercaDe.html">
+                    Acerca de
+                </a>
+
+
+                <!-- INTERRUPTOR DE TEMA -->
+
+                <div class="toggle-switch">
+
+                    <label class="switch-label">
+
+                        <input type="checkbox"
+                               class="checkbox"
+                               id="boton-tema"
+                               aria-label="Cambiar a modo claro"
+                               role="switch">
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+
+                <!-- SELECTOR DE IDIOMA -->
+
+                <div class="selector-idioma">
+
+                    <button type="button"
+                            data-idioma="es"
+                            class="idioma-activo">
+                        ES
+                    </button>
+
+                    <span>|</span>
+
+                    <button type="button" data-idioma="en">
+                        EN
+                    </button>
+
+                </div>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         CONTENIDO PRINCIPAL
+    ========================== -->
+
+    <main class="contenedor contenedor-inicio">
+
+
+        <!-- =========================
+             BIENVENIDA
+        ========================== -->
+
+        <section class="seccion seccion-inicio">
+
+            <h2>Bienvenidos a MTC</h2>
+
+            <p>
+                Bienvenidos a nuestra página web. Este sitio tiene como
+                propósito presentar y organizar recursos realizados
+                en la materia Herramientas Multimedia, para que los
+                alumnos puedan consultar los trabajos y materiales
+                necesarios para estudiar y preparar el examen
+                extraordinario de la materia.
+            </p>
+
+        </section>
+
+
+
+        <!-- =========================
+             EXPLORA NUESTRO CONTENIDO
+        ========================== -->
+
+        <section class="seccion-explorar">
+
+            <div class="encabezado-bloque-inicio">
+
+                <h2>Explora nuestro contenido</h2>
+
+            </div>
+
+
+            <div class="rejilla-explorar">
+
+
+                <!-- TRABAJOS -->
+
+                <a href="primerUnidad.html"
+                   class="tarjeta-explorar">
+
+                    <svg viewBox="0 0 24 24"
+                         aria-hidden="true">
+
+                        <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H10l2 2h6.5A2.5 2.5 0 0 1 21 9.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/>
+
+                        <path d="M3 11h18"/>
+
+                    </svg>
+
+                    <h3>Trabajos</h3>
+
+                    <span>Consultar →</span>
+
+                </a>
+
+
+
+                <!-- Himno Ipn -->
+
+                <a href="himnoIpn.html"
+                   class="tarjeta-explorar">
+
+                    <svg viewBox="0 0 24 24"
+                         aria-hidden="true">
+
+                        <path d="M12 7v14"/>
+
+                        <path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H12v18H5.5A2.5 2.5 0 0 0 3 23z"/>
+
+                        <path d="M21 5.5A2.5 2.5 0 0 0 18.5 3H12v18h6.5a2.5 2.5 0 0 1 2.5 2z"/>
+
+                    </svg>
+
+                    <h3>Himno del IPN</h3>
+
+                    <span>Consultar →</span>
+
+                </a>
+
+
+
+                <!-- PROYECTOS RV Y RA -->
+
+                <a href="realidadVirtualAumentada.html"
+                   class="tarjeta-explorar">
+
+                    <svg viewBox="0 0 24 24"
+                         aria-hidden="true">
+
+                        <rect x="3" y="4" width="18" height="14" rx="2"/>
+
+                        <path d="M8 22h8"/>
+
+                        <path d="M12 18v4"/>
+
+                    </svg>
+
+                    <h3>Proyectos de RV y RA</h3>
+
+                    <span>Consultar →</span>
+
+                </a>
+
+
+
+                <!-- ACERCA DE MTC -->
+
+                <a href="AcercaDe.html"
+                   class="tarjeta-explorar">
+
+                    <svg viewBox="0 0 24 24"
+                         aria-hidden="true">
+
+                        <circle cx="12" cy="12" r="9"/>
+
+                        <path d="M12 11v5"/>
+
+                        <path d="M12 8h.01"/>
+
+                    </svg>
+
+                    <h3>Acerca de MTC</h3>
+
+                    <span>Consultar →</span>
+
+                </a>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             INFORMACIÓN DEL PROYECTO
+        ========================== -->
+
+        <section class="seccion-informacion">
+
+            <div class="encabezado-bloque-inicio">
+
+                <h2>Información del proyecto</h2>
+
+            </div>
+
+
+            <div class="rejilla-informacion">
+
+
+                <!-- PARCIALES -->
+
+                <div class="dato-proyecto">
+
+                    <strong class="numero-proyecto">
+                        3
+                    </strong>
+
+                    <span>
+                        Parciales
+                    </span>
+
+                </div>
+
+
+
+                <!-- RECURSOS ACADÉMICOS -->
+
+                <div class="dato-proyecto">
+
+                    <svg viewBox="0 0 24 24"
+                         aria-hidden="true">
+
+                        <path d="M5 4v16"/>
+
+                        <path d="M10 4v16"/>
+
+                        <path d="M15 4l5 16"/>
+
+                    </svg>
+
+                    <span>
+                        Recursos académicos
+                    </span>
+
+                </div>
+
+
+
+                <!-- PROYECTOS MULTIMEDIA -->
+
+                <div class="dato-proyecto">
+
+                    <svg viewBox="0 0 24 24"
+                         aria-hidden="true">
+
+                        <path d="m8 8-5 4 5 4"/>
+
+                        <path d="m16 8 5 4-5 4"/>
+
+                        <path d="m14 5-4 14"/>
+
+                    </svg>
+
+                    <span>
+                        Proyectos multimedia
+                    </span>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =========================
+         PIE DE PÁGINA
+    ========================== -->
+
+    <footer class="footer-mtc">
+
+        <div class="footer-contenido">
+
+            <img src="img/EscudoActualizado.png"
+                 alt="IPN"
+                 class="escudo-footer">
+
+            <div class="footer-informacion">
+
+                <h3>MTC</h3>
+
+                <p>
+                    Multimedia, Tecnología y Ciencia
+                </p>
+
+                <p>
+                    Proyecto de Herramientas Multimedia 2CV21
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-inferior">
+
+            <p>
+                © 2026 MTC. Todos los derechos reservados.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- =========================
+         SCRIPTS
+    ========================== -->
+
+    <!-- Fondo animado Vanta -->
+
+    <script src="js/vanta/three.min.js"></script>
+
+    <script src="js/vanta/vanta.net.min.js"></script>
+
+    <script src="js/fondo-vanta.js"></script>
+
+
+    <!-- Tema e idioma -->
+
+    
+
+    <script src="js/idioma.js"></script>
+
+
+    <!-- Visor PDF -->
+
+
+
+
+    <!-- =========================
+         MENÚ DESPLEGABLE
+    ========================== -->
+
+    <script>
+
+        (() => {
+
+            const menu = document.querySelector(".menu-desplegable");
+
+            if (!menu) return;
+
+            document.addEventListener("click", (e) => {
+
+                if (!menu.contains(e.target) ||
+                    e.target.closest(".submenu a")) {
+
+                    menu.open = false;
+
+                }
+
+            });
+
+
+            document.addEventListener("keydown", (e) => {
+
+                if (e.key === "Escape" && menu.open) {
+
+                    menu.open = false;
+
+                    menu.querySelector("summary").focus();
+
+                }
+
+            });
+
+        })();
+
+    </script>
+
+
+</body>
+</html>

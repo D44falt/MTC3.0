@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>La animación en la multimedia</title>
+
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/docs.css">
+</head>
+
+
+<body>
+
+    <script src="js/tema.js"></script>
+
+    <!-- Fondo animado -->
+    <div id="fondo-vanta" aria-hidden="true"></div>
+
+
+    <!-- =========================
+         ENCABEZADO
+    ========================== -->
+
+    <header id="inicio" class="header-portal">
+
+        <div class="encabezado-contenido">
+
+            <a href="index.html" class="marca-mtc" aria-label="MTC - Inicio">
+                <img src="img/LogoActualizado.png"
+                     alt="Logo MTC"
+                     class="logo-portal">
+
+                <h1 class="solo-lectores">MTC</h1>
+
+                <span class="nombre-marca">Multimedia, tecnología y ciencia</span>
+            </a>
+
+
+            <!-- MENÚ -->
+
+            <nav class="menu" aria-label="Navegación principal">
+
+                <a href="inicio.html">
+                    Inicio
+                </a>
+
+                <details class="menu-desplegable">
+                    <summary>Trabajos</summary>
+                    <div class="submenu">
+                        <a href="primerUnidad.html">1er Unidad</a>
+                        <a href="segundaUnidad.html">2da Unidad</a>
+                        <a href="tercerUnidad.html">3er Unidad</a>
+                    </div>
+                </details>
+
+
+                <a href="himnoIpn.html">
+                    Himno del IPN
+                </a>
+
+                <a href="AcercaDe.html">
+                    Acerca de
+                </a>
+
+
+                <!-- INTERRUPTOR DE TEMA -->
+                <div class="toggle-switch">
+                    <label class="switch-label">
+                        <input type="checkbox"
+                               class="checkbox"
+                               id="boton-tema"
+                               aria-label="Cambiar a modo claro"
+                               role="switch">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="selector-idioma">
+                    <button type="button" data-idioma="es" class="idioma-activo">
+                        ES
+                    </button>
+
+                    <span>|</span>
+
+                    <button type="button" data-idioma="en">
+                        EN
+                    </button>
+                </div>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         CONTENIDO PRINCIPAL
+    ========================== -->
+
+    <main class="contenedor">
+
+        <article class="documento">
+
+            <!-- PORTADA -->
+            <header class="documento-portada">
+                <p class="documento-etiqueta">Unidad 1.3</p>
+                <h2>La animación en la multimedia</h2>
+            </header>
+
+
+            <!-- ÍNDICE INTERACTIVO -->
+            <nav id="indice" class="documento-indice" aria-label="Índice del documento">
+                <h2>Índice</h2>
+                <ol>
+                    <li><a href="#introduccion">Introducción</a>
+                    </li>
+                    <li><a href="#animacion-en-la-multimedia">La animación en la multimedia</a>
+                        <ul>
+                            <li><a href="#para-que-se-utiliza">¿Para qué se utiliza?</a></li>
+                            <li><a href="#ejemplos-de-aplicacion">Ejemplos de aplicación</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#conclusion">Conclusión</a>
+                    </li>
+                    <li><a href="#fuentes">Fuentes bibliográficas</a>
+                    </li>
+                </ol>
+            </nav>
+
+            <section id="introduccion">
+                <h2>Introducción</h2>
+                <p>La animación permite crear la sensación de movimiento mediante una sucesión de imágenes y se aplica en videojuegos, películas, publicidad, educación y plataformas digitales. Revisar este tema permite reconocer sus usos y su importancia en los entornos multimedia actuales.</p>
+            </section>
+
+            <section id="animacion-en-la-multimedia">
+                <h2>La animación en la multimedia</h2>
+                <p>La animación es una técnica que permite crear la sensación de movimiento mediante una sucesión de imágenes. En la multimedia se utiliza para hacer que los contenidos sean más atractivos, dinámicos e interesantes para el usuario.</p>
+                <h3 id="para-que-se-utiliza">¿Para qué se utiliza?</h3>
+                <p>La animación puede utilizarse en diferentes áreas de la multimedia, como videojuegos, películas, publicidad, educación, páginas web y aplicaciones.</p>
+                <h3 id="ejemplos-de-aplicacion">Ejemplos de aplicación</h3>
+                <ul>
+                    <li>Videojuegos</li>
+                    <li>Películas y series animadas</li>
+                    <li>Publicidad digital</li>
+                    <li>Material educativo</li>
+                    <li>Páginas web interactivas</li>
+                    <li>Aplicaciones multimedia</li>
+                </ul>
+            </section>
+
+            <section id="conclusion">
+                <h2>Conclusión</h2>
+                <p>En conclusión, la animación es un recurso importante dentro de la multimedia, ya que permite presentar información de forma dinámica y crear experiencias digitales más atractivas. Se utiliza en distintos formatos y áreas, como videojuegos, películas, publicidad, material educativo, páginas web y aplicaciones. Conocer este concepto ayuda a comprender la diversidad de herramientas que forman parte del desarrollo multimedia.</p>
+            </section>
+
+            <section id="fuentes">
+                <h2>Fuentes bibliográficas</h2>
+                <ul class="referencias">
+                    <li>AlegsaOnline. (2024). Animación: definición, historia, técnicas y tipos del cine animado.
+                        <a href="https://es.alegsaonline.com/art/animacion.php" target="_blank" rel="noopener">https://es.alegsaonline.com/art/animacion.php</a>
+                    </li>
+                    <li>Estudiando. (2023). ¿Qué es la Animación? Definición, tipos e historia.
+                        <a href="https://estudyando.com/que-es-la-animacion-definicion-tipos-e-historia/" target="_blank" rel="noopener">https://estudyando.com/que-es-la-animacion-definicion-tipos-e-historia/</a>
+                    </li>
+                    <li>ESDESIGN Barcelona. (2024). La animación digital: explora las últimas tendencias y técnicas.
+                        <a href="https://www.esdesignbarcelona.com/actualidad/diseno/la-animacion-digital" target="_blank" rel="noopener">https://www.esdesignbarcelona.com/actualidad/diseno/la-animacion-digital</a>
+                    </li>
+                </ul>
+            </section>
+
+
+        </article>
+
+        <!-- BOTÓN FIJO PARA VOLVER AL ÍNDICE -->
+        <a class="boton-indice" href="#indice" aria-label="Volver al índice">↑ Índice</a>
+
+    </main>
+
+    <!-- =========================
+         PIE DE PÁGINA
+    ========================== -->
+
+    <footer class="footer-mtc">
+
+        <div class="footer-contenido">
+
+            <img src="img/EscudoActualizado.png"
+                 alt="IPN"
+                 class="escudo-footer">
+
+            <div class="footer-informacion">
+
+                <h3>MTC</h3>
+
+                <p>Multimedia, Tecnología y Ciencia</p>
+
+                <p>Proyecto de Herramientas Multimedia 2CV21</p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-inferior">
+
+            <p>© 2026 MTC. Todos los derechos reservados.</p>
+
+        </div>
+
+    </footer>
+
+    <!-- Fondo animado Vanta -->
+    <script src="js/vanta/three.min.js"></script>
+    <script src="js/vanta/vanta.net.min.js"></script>
+    <script src="js/fondo-vanta.js"></script>
+
+    <!--JavaScript de traducción -->
+
+    <script src="js/idioma.js"></script>
+
+    <!-- Menú desplegable de Trabajos -->
+    <script>
+        (() => {
+            const menu = document.querySelector(".menu-desplegable");
+            if (!menu) return;
+
+            document.addEventListener("click", (e) => {
+                if (!menu.contains(e.target) || e.target.closest(".submenu a")) {
+                    menu.open = false;
+                }
+            });
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && menu.open) {
+                    menu.open = false;
+                    menu.querySelector("summary").focus();
+                }
+            });
+        })();
+    </script>
+
+</body>
+
+</html>

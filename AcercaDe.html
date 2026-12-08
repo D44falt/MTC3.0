@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Acerca de - MTC</title>
+
+    <link rel="stylesheet" href="css/estilos.css">
+
+</head>
+
+
+<body class="pagina-acerca">
+
+    <script src="js/tema.js"></script>
+
+    <!-- Fondo animado -->
+    <div id="fondo-vanta" aria-hidden="true"></div>
+
+
+    <!-- =========================
+         ENCABEZADO
+    ========================== -->
+
+    <header class="header-portal">
+
+        <div class="encabezado-contenido">
+
+
+            <a href="index.html" class="marca-mtc" aria-label="MTC - Inicio">
+                <img src="img/LogoActualizado.png"
+                     alt="Logo MTC"
+                     class="logo-portal">
+
+                <h1 class="solo-lectores">MTC</h1>
+
+                <span class="nombre-marca">Multimedia, tecnología y ciencia</span>
+            </a>
+
+
+            <!-- =========================
+                 MENÚ
+            ========================== -->
+
+            <nav class="menu" aria-label="Navegación principal">
+
+                <a href="inicio.html">
+                    Inicio
+                </a>
+
+                <details class="menu-desplegable">
+                    <summary>Trabajos</summary>
+                    <div class="submenu">
+                        <a href="primerUnidad.html">1er Parcial</a>
+                        <a href="segundaUnidad.html">2do Parcial</a>
+                        <a href="tercerUnidad.html">3er Parcial</a>
+                    </div>
+                </details>
+
+                
+
+                <a href="himnoIpn.html">
+                    Himno del IPN
+                </a>
+
+                <a href="AcercaDe.html">
+                    Acerca de
+                </a>
+                
+                <!-- INTERRUPTOR DE TEMA -->
+                <div class="toggle-switch">
+                    <label class="switch-label">
+                        <input type="checkbox"
+                               class="checkbox"
+                               id="boton-tema"
+                               aria-label="Cambiar a modo claro"
+                               role="switch">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="selector-idioma">
+                    <button type="button" data-idioma="es" class="idioma-activo">
+                        ES
+                    </button>
+
+                    <span>|</span>
+
+                    <button type="button" data-idioma="en">
+                        EN
+                    </button>
+                </div>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================
+         CONTENIDO
+    ========================== -->
+
+    <main class="contenedor">
+
+
+        <section class="seccion acerca">
+
+
+            <h2>
+                Acerca del portal
+            </h2>
+
+
+            <p>
+                Este portal fue desarrollado como parte del proyecto
+                de la materia de Herramientas Multimedia 2CV21.
+            </p>
+
+
+            <p>
+                MTC significa Multimedia, Tecnología y Ciencia.
+            </p>
+
+
+
+            <!-- =========================
+                 NUESTRO EQUIPO
+            ========================== -->
+
+            <h2>
+                Nuestro equipo
+            </h2>
+
+
+            <div class="tarjetas-integrantes">
+
+
+                <div class="tarjeta-integrante">
+
+                    <div class="foto-integrante">
+
+                        <img src="img/WhatsApp Image 2026-09-16 at 8.13.43 PM.jpeg"
+                             alt="Foto de Cevallos Pajaro Axl">
+
+                    </div>
+
+                    <h3>
+                        Cevallos Pajaro Axl
+                    </h3>
+
+                </div>
+
+
+
+                <div class="tarjeta-integrante">
+
+                    <div class="foto-integrante">
+
+                        <img src="img/WhatsApp Image 2026-09-16 at 7.08.27 PM.jpeg"
+                             alt="Foto de Dominguez Arias Alejandro">
+
+                    </div>
+
+                    <h3>
+                        Dominguez Arias Alejandro
+                    </h3>
+
+                </div>
+
+
+
+                <div class="tarjeta-integrante">
+
+                    <div class="foto-integrante">
+
+                        <img src="img/WhatsApp Image 2026-09-16 at 7.08.04 PM.jpeg"
+                             alt="Foto de Nava Avila Oscar Issac">
+
+                    </div>
+
+                    <h3>
+                        Nava Avila Oscar Issac
+                    </h3>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =========================
+         PIE DE PÁGINA
+    ========================== -->
+
+    <footer class="footer-mtc">
+
+        <div class="footer-contenido">
+
+            <img src="img/EscudoActualizado.png"
+                 alt="Escudo del IPN"
+                 class="escudo-footer">
+
+            <div class="footer-informacion">
+
+                <h3>MTC</h3>
+
+                <p>Multimedia, Tecnología y Ciencia</p>
+
+                <p>Proyecto escolar</p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-inferior">
+
+            <p>© 2026 MTC. Todos los derechos reservados.</p>
+
+        </div>
+
+    </footer>
+
+    <!-- Fondo animado Vanta -->
+    <script src="js/vanta/three.min.js"></script>
+    <script src="js/vanta/vanta.net.min.js"></script>
+    <script src="js/fondo-vanta.js"></script>
+
+    <!--JavaScript de traducción -->
+
+    <script src="js/idioma.js"></script>
+    <!-- Menú desplegable de Trabajos -->
+    <script>
+        (() => {
+            const menu = document.querySelector(".menu-desplegable");
+            if (!menu) return;
+
+            document.addEventListener("click", (e) => {
+                if (!menu.contains(e.target) || e.target.closest(".submenu a")) {
+                    menu.open = false;
+                }
+            });
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && menu.open) {
+                    menu.open = false;
+                    menu.querySelector("summary").focus();
+                }
+            });
+        })();
+    </script>
+
+</body>
+
+</html>

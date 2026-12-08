@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Los videos en las Herramientas Multimedia</title>
+
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/docs.css">
+
+    <!-- Fondo de realidad virtual (solo esta página) -->
+    <style>
+        #fondo-vr {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+            background: #05070d;
+        }
+        #fondo-vr a-scene { width: 100%; height: 100%; }
+        /* Dentro del carrusel (iframe) no se carga el fondo */
+        html.en-visor #fondo-vr,
+        html.en-visor #boton-explorar,
+        html.en-visor #pista-vr { display: none !important; }
+
+        /* Botón para activar la exploración */
+        .boton-explorar {
+            position: fixed;
+            right: 20px;
+            bottom: 72px;
+            z-index: 2100;
+            padding: 13px 20px;
+            background: #000;
+            border: 1px solid #23c483;
+            border-radius: 45px;
+            color: #fff;
+            font: 700 13px Arial, sans-serif;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+            transition: 0.3s;
+        }
+        .boton-explorar:hover { background: #23c483; color: #000; transform: translateY(-4px); }
+        .boton-explorar:focus-visible { outline: 2px solid #23c483; outline-offset: 3px; }
+
+        /* Modo explorar: la escena pasa al frente y recibe el mouse / touch */
+        body.modo-explorar { overflow: hidden; }
+        body.modo-explorar #fondo-vr {
+            z-index: 2000;
+            pointer-events: auto;
+            cursor: grab;
+            touch-action: none;
+        }
+        body.modo-explorar #fondo-vr:active { cursor: grabbing; }
+        body.modo-explorar .boton-explorar { top: 16px; left: 16px; right: auto; bottom: auto; }
+
+        .pista-vr {
+            display: none;
+            position: fixed;
+            left: 50%;
+            bottom: 22px;
+            transform: translateX(-50%);
+            z-index: 2100;
+            max-width: 92vw;
+            padding: 10px 18px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid #23c483;
+            border-radius: 12px;
+            color: #fff;
+            font: 13px/1.5 Arial, sans-serif;
+            text-align: center;
+            pointer-events: none;
+        }
+        body.modo-explorar .pista-vr { display: block; animation: pistaVr 12s forwards; }
+        @keyframes pistaVr { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
+
+        /* El botón Índice sube un lugar para dejar el de Explorar en medio */
+        .boton-indice-superior { bottom: 124px; }
+
+        @media (max-width: 520px) {
+            .boton-explorar { right: 12px; bottom: 58px; padding: 11px 16px; }
+            .boton-indice-superior { bottom: 104px; }
+        }
+    </style>
+
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    <script>
+        /* Escena VR: piso con cuadrícula, estrellas y figuras flotantes (clic para interactuar) */
+        AFRAME.registerComponent("vr-fondo", {
+            init() {
+                const THREE = AFRAME.THREE;
+                this.THREE = THREE;
+                const grupo = new THREE.Group();
+                this.el.setObject3D("fondo", grupo);
+
+                // Piso con cuadrícula
+                grupo.add(new THREE.GridHelper(120, 60, 0x23c483, 0x14503c));
+
+                // Estrellas
+                const n = 700, pos = new Float32Array(n * 3);
+                for (let i = 0; i < n; i++) {
+                    const r = 40 + Math.random() * 40;
+                    const th = Math.random() * Math.PI * 2;
+                    const ph = 0.05 + Math.random() * 1.25;
+                    pos[i * 3]     = r * Math.sin(ph) * Math.cos(th);
+                    pos[i * 3 + 1] = r * Math.cos(ph);
+                    pos[i * 3 + 2] = r * Math.sin(ph) * Math.sin(th);
+                }
+                const geoEstrellas = new THREE.BufferGeometry();
+                geoEstrellas.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+                grupo.add(new THREE.Points(geoEstrellas,
+                    new THREE.PointsMaterial({ color: 0x9fe8c8, size: 0.35, fog: false })));
+
+                // Figuras flotantes en wireframe
+                const geos = [
+                    () => new THREE.IcosahedronGeometry(1),
+                    () => new THREE.OctahedronGeometry(1.1),
+                    () => new THREE.TorusGeometry(0.8, 0.25, 8, 20),
+                    () => new THREE.BoxGeometry(1.4, 1.4, 1.4)
+                ];
+                this.figuras = [];
+                for (let i = 0; i < 16; i++) {
+                    const malla = new THREE.Mesh(
+                        geos[i % geos.length](),
+                        new THREE.MeshBasicMaterial({
+                            color: i % 2 ? 0x23c483 : 0x48c995,
+                            wireframe: true, transparent: true, opacity: 0.7
+                        })
+                    );
+                    const ang = Math.random() * Math.PI * 2;
+                    const dist = 8 + Math.random() * 22;
+                    malla.position.set(Math.cos(ang) * dist, 1.5 + Math.random() * 9, Math.sin(ang) * dist);
+                    malla.userData = { v: 0.2 + Math.random() * 0.5, y0: malla.position.y,
+                                       f: Math.random() * 6, ang: 0, boost: 0 };
+                    grupo.add(malla);
+                    this.figuras.push(malla);
+                }
+
+                // Clic (sin arrastrar) sobre una figura: gira rápido, crece y cambia de color
+                const contenedor = document.getElementById("fondo-vr");
+                const raycaster = new THREE.Raycaster();
+                const ndc = new THREE.Vector2();
+                const colores = [0x23c483, 0x48c995, 0x5ec7ff, 0xffd166, 0xff6b9d, 0xb388ff];
+                let inicio = null;
+
+                contenedor.addEventListener("pointerdown", (e) => { inicio = { x: e.clientX, y: e.clientY }; });
+                contenedor.addEventListener("pointerup", (e) => {
+                    if (!inicio || !document.body.classList.contains("modo-explorar")) return;
+                    const movio = Math.hypot(e.clientX - inicio.x, e.clientY - inicio.y) > 6;
+                    inicio = null;
+                    if (movio) return;                      // fue un arrastre para mirar
+                    const camara = this.el.sceneEl.camera;
+                    if (!camara) return;
+                    const r = contenedor.getBoundingClientRect();
+                    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1,
+                            -((e.clientY - r.top) / r.height) * 2 + 1);
+                    raycaster.setFromCamera(ndc, camara);
+                    const hit = raycaster.intersectObjects(this.figuras, false)[0];
+                    if (hit) {
+                        hit.object.userData.boost = 1;
+                        hit.object.material.color.setHex(colores[Math.floor(Math.random() * colores.length)]);
+                    }
+                });
+            },
+            tick(t, dt) {
+                const s = t / 1000, d = (dt || 16) / 1000;
+                for (const m of this.figuras) {
+                    const u = m.userData;
+                    u.boost = Math.max(0, u.boost - d * 0.6);
+                    u.ang += d * u.v * (1 + u.boost * 10);
+                    m.rotation.x = u.ang;
+                    m.rotation.y = u.ang * 0.7;
+                    m.scale.setScalar(1 + u.boost * 0.8);
+                    m.position.y = u.y0 + Math.sin(s * 0.6 + u.f) * 0.8;
+                }
+            }
+        });
+    </script>
+</head>
+
+
+<body>
+
+    <script src="js/tema.js"></script>
+
+    <!-- Fondo de realidad virtual -->
+    <div id="fondo-vr" aria-hidden="true">
+        <a-scene embedded
+                 vr-mode-ui="enabled: true"
+                 loading-screen="enabled: false"
+                 device-orientation-permission-ui="enabled: false"
+                 renderer="antialias: true; powerPreference: high-performance"
+                 background="color: #05070d"
+                 fog="type: exponential; color: #05070d; density: 0.03">
+            <a-entity vr-fondo></a-entity>
+
+            <!-- Cámara: gira sola en reposo; en "Explorar" se controla con mouse/touch/WASD -->
+            <a-entity id="vr-rig" position="0 1.6 0"
+                      animation="property: rotation; to: 0 360 0; dur: 150000; easing: linear; loop: true">
+                <a-entity id="vr-camara" camera
+                          look-controls="enabled: false"
+                          wasd-controls="enabled: false; acceleration: 40"></a-entity>
+            </a-entity>
+        </a-scene>
+    </div>
+
+
+    <!-- =========================
+         ENCABEZADO
+    ========================== -->
+
+    <header id="inicio" class="header-portal">
+
+        <div class="encabezado-contenido">
+
+            <a href="index.html" class="marca-mtc" aria-label="MTC - Inicio">
+                <img src="img/LogoActualizado.png"
+                     alt="Logo MTC"
+                     class="logo-portal">
+
+                <h1 class="solo-lectores">MTC</h1>
+
+                <span class="nombre-marca">Multimedia, tecnología y ciencia</span>
+            </a>
+
+
+            <!-- MENÚ -->
+
+            <nav class="menu" aria-label="Navegación principal">
+
+                <a href="inicio.html">
+                    Inicio
+                </a>
+
+                <details class="menu-desplegable">
+                    <summary>Trabajos</summary>
+                    <div class="submenu">
+                        <a href="primerUnidad.html">1er Unidad</a>
+                        <a href="segundaUnidad.html">2da Unidad</a>
+                        <a href="tercerUnidad.html">3er Unidad</a>
+                    </div>
+                </details>
+
+
+                <a href="himnoIpn.html">
+                    Himno del IPN
+                </a>
+
+                <a href="AcercaDe.html">
+                    Acerca de
+                </a>
+
+
+                <!-- INTERRUPTOR DE TEMA -->
+                <div class="toggle-switch">
+                    <label class="switch-label">
+                        <input type="checkbox"
+                               class="checkbox"
+                               id="boton-tema"
+                               aria-label="Cambiar a modo claro"
+                               role="switch">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="selector-idioma">
+                    <button type="button" data-idioma="es" class="idioma-activo">
+                        ES
+                    </button>
+
+                    <span>|</span>
+
+                    <button type="button" data-idioma="en">
+                        EN
+                    </button>
+                </div>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         CONTENIDO PRINCIPAL
+    ========================== -->
+
+    <main class="contenedor">
+
+        <article class="documento">
+
+            <!-- PORTADA -->
+            <header class="documento-portada">
+                <p class="documento-etiqueta">Unidad 3.1</p>
+                <h2>Los videos en las Herramientas Multimedia</h2>
+            </header>
+
+
+            <!-- ÍNDICE INTERACTIVO -->
+            <nav id="indice" class="documento-indice" aria-label="Índice del documento">
+                <h2>Índice</h2>
+                <ol>
+                    <li><a href="#introduccion">Introducción</a></li>
+                    <li><a href="#antecedentes-del-video">Antecedentes del video</a></li>
+                    <li><a href="#video-analogo-y-video-digital">Video análogo y video digital</a></li>
+                    <li><a href="#edicion-de-video">Edición de video</a></li>
+                    <li><a href="#formatos-de-video">Formatos de video</a></li>
+                    <li><a href="#creacion-de-un-archivo-de-video-y-su-uso-en-la-multimedia">Creación de un archivo de video y su uso en la multimedia</a></li>
+                    <li><a href="#conclusion">Conclusión</a></li>
+                    <li><a href="#fuentes">Bibliografía</a></li>
+                </ol>
+            </nav>
+
+            <section id="introduccion">
+                <h2>Introducción</h2>
+                <p>El video digital se ha convertido en uno de los recursos más importantes dentro de las herramientas multimedia. Su capacidad de combinar imagen en movimiento, sonido y texto lo hace un medio con gran impacto audiovisual, útil para comunicar ideas de manera clara y atractiva. Sin embargo, su empleo en una aplicación multimedia interactiva no debe ser arbitrario: debe estar justificado y tener la intención de reafirmar y hacer más objetiva la información que se presenta al usuario. Para que un video cumpla su objetivo en términos técnicos, es necesario conocer las herramientas digitales con las que se trabajará, utilizar secuencias cortas durante la edición, proponer un ritmo de lectura adecuado y evitar el uso repetitivo o sin intención del material. Todo esto se facilita mediante un guion o storyboard, en el que se decide con anticipación el contenido y el orden de producción.</p>
+                <p>El origen del video está estrechamente ligado a la historia del cine y la televisión. Desde el siglo XIX, descubrimientos de la física y la química sentaron las bases de estos medios, y a lo largo del siglo XX se dieron avances como las retransmisiones en directo, el magnetoscopio de Ampex en 1952 y la popularización del video doméstico con formatos como Betamax y VHS (Martínez, 2005). De ahí se pasó del video analógico, regido por normas como NTSC, PAL y SECAM, al video digital, que consiste en una sucesión de imágenes digitales que puede manejarse directamente en una computadora. Este cambio también transformó la edición de video, que pasó de la edición lineal sobre cintas a la edición no lineal, más ágil y flexible.</p>
+            </section>
+
+            <section id="antecedentes-del-video">
+                <h2>Antecedentes del video</h2>
+                <p>La reproducción de imágenes en formato de video está estrechamente relacionada con la historia del cine y la televisión. Desde el siglo XIX se sentaron las bases de varios inventos gracias a los experimentos de físicos y químicos con el selenio, los rayos catódicos, la conductividad de los materiales y las ondas electromagnéticas, hasta llegar a la invención de la radio por Guglielmo Marconi en 1895. El primer antecedente del video se ubica en 1911, cuando M. Stille planteó la posibilidad de almacenar imágenes televisivas en un alambre de acero. A partir de entonces, grandes industrias como la RCA formaron equipos de científicos para continuar la experimentación con mayor facilidad (Martínez, 2005).</p>
+                <p>Desde 1930 las transmisiones se realizaban en directo, como ocurrió con las Olimpiadas de Berlín de 1936. En 1952, la casa Ampex creó el magnetoscopio VTR, que hizo posible emitir programas grabados. Más tarde llegaron los satélites y, con ellos, la cobertura internacional en directo. La grabación en cinta entró a los hogares y dio origen al video doméstico, gracias a la popularidad de formatos como el Betamax, de Sony, y el VHS, de Matsushita (Martínez, 2005).</p>
+            </section>
+
+            <section id="video-analogo-y-video-digital">
+                <h2>Video análogo y video digital</h2>
+                <p>El video análogo consiste en la captura de imágenes secuenciales y temporales de la realidad mediante señales electromagnéticas registradas en una cinta. Este soporte permite borrar el contenido para volver a grabar, y el flujo de datos análogos suele reproducirse en una pantalla de televisión. Este tipo de video se rige por tres normas principales. La primera es NTSC, desarrollada por el National Television System Committee entre 1941 y 1953 y utilizada en gran parte de América; como la corriente alterna de Estados Unidos es de 60 hercios, se reproducen 30 fotogramas entrelazados por segundo, que en rigor son 29,97 fotogramas por segundo (fps). La segunda es PAL, desarrollada en Alemania para mejorar el NTSC y la más utilizada en el mundo; como la corriente alterna de Europa es de 50 hercios, reproduce 25 fps. La tercera es SECAM, desarrollada en Francia y adoptada por los países comunistas. Con la llegada de la alta definición (HDTV), los sistemas PAL y NTSC pasaron a llamarse de definición estándar (SDTV) (Martínez, 2005). Cuando se definió el estándar DVD, que produce imagen digital, se adoptaron PAL a 25 fps y NTSC a 30 fps, lo que lo hizo compatible con los televisores de todo el mundo.</p>
+                <p>El video digital, por su parte, consiste en mostrar una sucesión de imágenes digitales. Al procedimiento técnico que convierte el video análogo a lenguaje binario se le conoce como digitalización del video, y el resultado puede ser manejado por un usuario en una computadora. Esto abrió la puerta a editarlo, almacenarlo y distribuirlo con mucha mayor facilidad que el video en cinta.</p>
+            </section>
+
+            <section id="edicion-de-video">
+                <h2>Edición de video</h2>
+                <p>La edición de video es el proceso en el que se modifica una grabación y sus condiciones dependen del objetivo del trabajo. Se conocen dos tipos: la edición lineal y la no lineal.</p>
+                <figure class="documento-imagen">
+                    <img src="img\video\edicionVideo.jpg" alt="Edición de video en una computadora" loading="lazy">
+                </figure>
+                <p>La edición lineal se realiza directamente sobre cintas. Es un proceso lento y delicado, porque exige un control muy preciso de tiempos y secuencias. Se basa en hardware y obliga a trabajar en orden; por ejemplo, primero la cuenta regresiva, luego la primera escena, después la segunda, y así sucesivamente. Es comparable a escribir un artículo en una máquina de escribir: una vez entintado el papel, hacer cambios es muy complicado, por lo que el material debe estar bien organizado desde el inicio. El concepto es sencillo: se transfiere el material de una o más cintas originales, segmento por segmento, a otra cinta en otro grabador. En el proceso se pueden acortar o reacomodar los segmentos, eliminar malas tomas y agregar efectos de audio y video. El resultado es un producto en cinta llamado master, que se utiliza para reproducir copias destinadas a su distribución (Whitaker y Benson, 2003).</p>
+                <p>La edición no lineal, o de acceso aleatorio, es el procedimiento digital de la misma edición, con la ventaja de que resulta mucho más sencillo cambiar de posición un segmento completo o un solo fotograma y ver el resultado al instante. Se parece más a escribir con un procesador de palabras. Además, los programas de edición ofrecen gran variedad de efectos y correcciones tonales. En este tipo de edición, el proceso más importante es la comprobación o visualización segmento a segmento del tratamiento realizado; por ello, las características del equipo son fundamentales y se recomienda trabajar en una computadora de características superiores.</p>
+            </section>
+
+            <section id="formatos-de-video">
+                <h2>Formatos de video</h2>
+                <p>Existen diversos formatos digitales para almacenar video, y cada uno tiene características propias de compresión, calidad y compatibilidad. El AVI (Audio Video Interleave) es un formato contenedor creado por Microsoft que almacena audio y video de forma intercalada; es muy compatible con Windows, aunque suele generar archivos pesados. El DV (Digital Video) es el formato empleado por las cámaras de video digitales; comprime cada fotograma de manera individual y conserva buena calidad para la edición. DivX y Xvid son códecs basados en la compresión MPEG-4 que reducen mucho el tamaño del archivo sin perder demasiada calidad, y Xvid es de código abierto. El MJPEG (MotionJPEG) comprime cada fotograma como una imagen JPEG independiente, lo que facilita la edición cuadro por cuadro pero genera archivos más grandes. MPEG (Moving Picture Experts Group) es una familia de estándares de compresión de audio y video, como MPEG-1, MPEG-2 y MPEG-4; el estándar DVD, por ejemplo, utiliza MPEG-2. El WMV (Windows Media Video) fue desarrollado por Microsoft y está orientado a la reproducción y el streaming. El MOV pertenece a la tecnología QuickTime, de Apple, y es muy utilizado en edición profesional. Por último, el OGG es un formato libre y de código abierto; sus archivos con extensión .ogg pueden contener audio o video, por lo que se recomienda usar .oga para audio y .ogv para video. Su ventaja es que no requiere el pago de una licencia y es adecuado para video en streaming por Internet.</p>
+                <figure class="documento-imagen mediana">
+                    <img src="img\video\formatosVideo.jpg" alt="Formatos de archivos de video" loading="lazy">
+                </figure>
+                <p>La elección del formato depende del uso final: la calidad que se necesita, el peso del archivo, la compatibilidad con las plataformas y la posibilidad de editarlo después.</p>
+            </section>
+
+            <section id="creacion-de-un-archivo-de-video-y-su-uso-en-la-multimedia">
+                <h2>Creación de un archivo de video y su uso en la multimedia</h2>
+                <p>Un video puede grabarse para editarlo posteriormente en la computadora o crearse a partir de imágenes distintas que se importan a un programa y se guardan con formato de video. Como con los demás medios de una aplicación multimedia interactiva, es importante definir la función del video respecto al resto de los elementos y tener claro su contenido mediante un storyboard. Si el video se captura con una cámara, normalmente basta con trasladarlo a la computadora para tener un archivo con la calidad y el peso que especifica la cámara. Al editarlo en un software de video se depuran las escenas: se quitan partes innecesarias, se segmenta el material o se modifican el formato de salida y el peso en disco duro.</p>
+                <figure class="documento-imagen">
+                    <img src="img\video\grabar.jpg" alt="Grabación de video con una cámara" loading="lazy">
+                </figure>
+                <p>Dentro de una aplicación multimedia, el video aporta un alto impacto audiovisual, pero su uso debe estar justificado. Su función es reafirmar y hacer más objetiva la información, no servir de adorno. Para lograrlo conviene usar secuencias cortas, mantener un ritmo de lectura adecuado, evitar repeticiones sin intención y planear los contenidos y su orden de producción mediante un guion o storyboard. También hay que equilibrar la calidad con el peso del archivo, porque un video demasiado pesado puede afectar el desempeño de toda la aplicación.</p>
+            </section>
+
+            <section id="conclusion">
+                <h2>Conclusión</h2>
+                <p>Después de revisar el tema, se puede decir que el video es una de las herramientas más completas dentro de la multimedia, ya que junta imagen, sonido y texto en un mismo medio y logra un impacto que otros recursos no alcanzan. Su historia va de la mano con el cine y la televisión, y el paso del video análogo al digital fue lo que permitió trabajarlo directamente en una computadora. Con esto cambió también la forma de editarlo: antes había que pasar el material de una cinta a otra en orden, y cualquier error era difícil de corregir, mientras que ahora, con la edición no lineal, se pueden mover las partes y ver el resultado al momento.</p>
+                <p>Otro punto importante es que no todos los formatos sirven para lo mismo. Algunos, como el AVI o el MJPEG, mantienen buena calidad pero generan archivos pesados, y otros, como el OGG, son libres y funcionan bien para transmitir por Internet. Por eso, antes de elegir uno hay que pensar en el peso del archivo, en dónde se va a reproducir y en si se va a seguir editando. Lo mismo pasa con la creación del video: conviene definir desde el principio para qué va a servir dentro de la aplicación y planear su contenido con un guion o storyboard, para no grabar ni editar a ciegas.</p>
+                <p>Lo que más me queda de este tema es que el video no se debe poner solo para que la aplicación se vea mejor. Tiene sentido cuando ayuda a explicar o a reforzar la información, y para eso es necesario usar secuencias cortas, cuidar el ritmo y no repetir material sin una razón. Conocer sus características técnicas ayuda a tomar mejores decisiones al momento de desarrollar un proyecto multimedia.</p>
+            </section>
+
+            <section id="fuentes">
+                <h2>Bibliografía</h2>
+                <ul class="referencias">
+                    <li>Trujillo Viveros, M. A. (2017). Introducción a la edición de video digital para aplicaciones multimedia interactivas [Unidad de Apoyo para el Aprendizaje]. Coordinación de Universidad Abierta y Educación a Distancia, Universidad Nacional Autónoma de México.
+                        <a href="https://repositorio-uapa.cuaed.unam.mx/repositorio/moodle/pluginfile.php/1280/mod_resource/content/1/contenido/index.html" target="_blank" rel="noopener">https://repositorio-uapa.cuaed.unam.mx/repositorio/moodle/pluginfile.php/1280/mod_resource/content/1/contenido/index.html</a>
+                    </li>
+                    <li>Goncalves, I., Pfeiffer, S., &amp; Montgomery, C. (2008). Ogg media types (RFC 5334). Internet Engineering Task Force.
+                        <a href="https://doi.org/10.17487/RFC5334" target="_blank" rel="noopener">https://doi.org/10.17487/RFC5334</a>
+                    </li>
+                    <li>Whitaker, J. C., &amp; Benson, B. K. (2003). Standard handbook of video and television engineering (4.ª ed.). McGraw-Hill.</li>
+                </ul>
+            </section>
+
+
+        </article>
+
+        <!-- BOTÓN FIJO PARA VOLVER AL ÍNDICE -->
+        <a class="boton-indice" href="tercerUnidad.html">← Volver al carrusel</a>
+        <a class="boton-indice boton-indice-superior" href="#indice" aria-label="Volver al índice">↑ Índice</a>
+
+    </main>
+
+    <!-- =========================
+         PIE DE PÁGINA
+    ========================== -->
+
+    <footer class="footer-mtc">
+
+        <div class="footer-contenido">
+
+            <img src="img/EscudoActualizado.png"
+                 alt="IPN"
+                 class="escudo-footer">
+
+            <div class="footer-informacion">
+
+                <h3>MTC</h3>
+
+                <p>Multimedia, Tecnología y Ciencia</p>
+
+                <p>Proyecto de Herramientas Multimedia 2CV21</p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-inferior">
+
+            <p>© 2026 MTC. Todos los derechos reservados.</p>
+
+        </div>
+
+    </footer>
+
+    <!-- Interacción con el fondo VR -->
+    <button type="button" id="boton-explorar" class="boton-explorar" aria-pressed="false">Explorar fondo RV</button>
+    <div id="pista-vr" class="pista-vr" role="status">Arrastra para mirar · W A S D para moverte · Clic en una figura · Esc para salir</div>
+
+    <!--JavaScript de traducción -->
+
+    <script src="js/idioma.js"></script>
+
+    <!-- Menú desplegable de Trabajos -->
+    <script>
+        (() => {
+            const menu = document.querySelector(".menu-desplegable");
+            if (!menu) return;
+
+            document.addEventListener("click", (e) => {
+                if (!menu.contains(e.target) || e.target.closest(".submenu a")) {
+                    menu.open = false;
+                }
+            });
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && menu.open) {
+                    menu.open = false;
+                    menu.querySelector("summary").focus();
+                }
+            });
+        })();
+    </script>
+
+    <!-- Modo explorar del fondo VR -->
+    <script>
+        (() => {
+            const boton = document.getElementById("boton-explorar");
+            const rig = document.getElementById("vr-rig");
+            const cam = document.getElementById("vr-camara");
+            if (!boton || !rig || !cam) return;
+
+            const AUTO = "property: rotation; to: 0 360 0; dur: 150000; easing: linear; loop: true";
+            let activo = false;
+
+            function entrar() {
+                activo = true;
+                document.body.classList.add("modo-explorar");
+                rig.removeAttribute("animation");
+                rig.setAttribute("rotation", "0 0 0");
+                cam.setAttribute("look-controls", "enabled: true");
+                cam.setAttribute("wasd-controls", "enabled: true; acceleration: 40");
+                boton.textContent = "Salir (Esc)";
+                boton.setAttribute("aria-pressed", "true");
+            }
+
+            function salir() {
+                activo = false;
+                document.body.classList.remove("modo-explorar");
+                cam.setAttribute("look-controls", "enabled: false");
+                cam.setAttribute("wasd-controls", "enabled: false");
+                const lc = cam.components["look-controls"];
+                if (lc && lc.pitchObject && lc.yawObject) {
+                    lc.pitchObject.rotation.x = 0;
+                    lc.yawObject.rotation.y = 0;
+                }
+                cam.object3D.position.set(0, 0, 0);
+                cam.object3D.rotation.set(0, 0, 0);
+                rig.setAttribute("animation", AUTO);
+                boton.textContent = "Explorar fondo VR";
+                boton.setAttribute("aria-pressed", "false");
+            }
+
+            boton.addEventListener("click", () => (activo ? salir() : entrar()));
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && activo) salir();
+            });
+        })();
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>La autoría de los elementos multimedia</title>
+
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/docs.css">
+
+    <!-- =========================================
+         CONTROLES FLOTANTES
+         Posicionamiento conjunto de los botones
+    ========================================== -->
+
+    <style>
+
+        .controles-flotantes {
+            position: fixed !important;
+            right: 20px !important;
+            bottom: 20px !important;
+            z-index: 9999 !important;
+
+            display: flex !important;
+            flex-direction: column !important;
+
+            align-items: flex-end !important;
+            justify-content: flex-end !important;
+
+            gap: 12px !important;
+
+            width: max-content;
+        }
+
+        /* Anular las posiciones individuales de docs.css */
+
+        .controles-flotantes .boton-indice,
+        .controles-flotantes .boton-bios {
+            position: static !important;
+
+            right: auto !important;
+            bottom: auto !important;
+            left: auto !important;
+            top: auto !important;
+
+            margin: 0 !important;
+        }
+
+        /* Reproductor */
+
+        .controles-flotantes .reproductor-bios {
+            position: static !important;
+
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+
+            width: auto !important;
+            height: auto !important;
+
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        /* Centrado del contenido del botón */
+
+        .controles-flotantes .boton-bios {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+
+            gap: 9px !important;
+
+            box-sizing: border-box;
+            min-height: 43px;
+
+            padding: 13px 20px !important;
+
+            background: #000000 !important;
+            border: 1px solid #23c483 !important;
+            border-radius: 45px !important;
+
+            color: #ffffff !important;
+
+            font-family: inherit;
+            font-size: 13px !important;
+            font-weight: 700 !important;
+
+            letter-spacing: 0.5px;
+            line-height: 1.2;
+            text-align: center !important;
+
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        /* Símbolo de reproducción */
+
+        .controles-flotantes .icono-bios {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+
+            width: auto !important;
+            height: auto !important;
+
+            margin: 0 !important;
+            padding: 0 !important;
+
+            background: transparent !important;
+            color: #ffffff !important;
+
+            border-radius: 0 !important;
+
+            font-size: 13px !important;
+            line-height: 1 !important;
+
+            animation: none !important;
+        }
+
+        /* Efecto hover */
+
+        .controles-flotantes .boton-bios:hover {
+            background: #23c483 !important;
+            border-color: #23c483 !important;
+
+            color: #000000 !important;
+
+            transform: translateY(-3px);
+
+            box-shadow: 0 8px 20px rgba(35, 196, 131, 0.25);
+        }
+
+        .controles-flotantes .boton-bios:hover .icono-bios {
+            color: #000000 !important;
+        }
+
+        /* Estado de reproducción */
+
+        .controles-flotantes .boton-bios.reproduciendo {
+            background: #000000 !important;
+            border-color: #23c483 !important;
+            color: #ffffff !important;
+        }
+
+        .controles-flotantes .boton-bios.reproduciendo .icono-bios {
+            color: #ffffff !important;
+        }
+
+        /* Adaptación telefono */
+
+        @media (max-width: 520px) {
+
+            .controles-flotantes {
+                right: 12px !important;
+                bottom: 12px !important;
+                gap: 9px !important;
+            }
+
+            .controles-flotantes .boton-indice,
+            .controles-flotantes .boton-bios {
+                min-height: 40px;
+                padding: 10px 16px !important;
+                font-size: 12px !important;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <script src="js/tema.js"></script>
+
+    <!-- Fondo animado -->
+    <div id="fondo-vanta" aria-hidden="true"></div>
+
+
+    <!-- =========================
+         ENCABEZADO
+    ========================== -->
+
+    <header id="inicio" class="header-portal">
+
+        <div class="encabezado-contenido">
+
+            <a href="index.html" class="marca-mtc" aria-label="MTC - Inicio">
+
+                <img src="img/LogoActualizado.png"
+                     alt="Logo MTC"
+                     class="logo-portal">
+
+                <h1 class="solo-lectores">MTC</h1>
+
+                <span class="nombre-marca">
+                    Multimedia, tecnología y ciencia
+                </span>
+
+            </a>
+
+
+            <!-- MENÚ -->
+
+            <nav class="menu" aria-label="Navegación principal">
+
+                <a href="inicio.html">
+                    Inicio
+                </a>
+
+                <details class="menu-desplegable">
+
+                    <summary>Trabajos</summary>
+
+                    <div class="submenu">
+
+                        <a href="primerUnidad.html">1er Unidad</a>
+                        <a href="segundaUnidad.html">2da Unidad</a>
+                        <a href="tercerUnidad.html">3er Unidad</a>
+
+                    </div>
+
+                </details>
+
+
+                <a href="himnoIpn.html">
+                    Himno del IPN
+                </a>
+
+                <a href="AcercaDe.html">
+                    Acerca de
+                </a>
+
+
+                <!-- INTERRUPTOR DE TEMA -->
+
+                <div class="toggle-switch">
+
+                    <label class="switch-label">
+
+                        <input type="checkbox"
+                               class="checkbox"
+                               id="boton-tema"
+                               aria-label="Cambiar a modo claro"
+                               role="switch">
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+
+                <!-- SELECTOR DE IDIOMA -->
+
+                <div class="selector-idioma">
+
+                    <button type="button"
+                            data-idioma="es"
+                            class="idioma-activo">
+                        ES
+                    </button>
+
+                    <span>|</span>
+
+                    <button type="button" data-idioma="en">
+                        EN
+                    </button>
+
+                </div>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         CONTENIDO PRINCIPAL
+    ========================== -->
+
+    <main class="contenedor">
+
+        <article class="documento">
+
+
+            <!-- PORTADA -->
+
+            <header class="documento-portada">
+
+                <p class="documento-etiqueta">Unidad 3.2</p>
+
+                <h2>La autoría de los elementos multimedia</h2>
+
+            </header>
+
+
+            <!-- ÍNDICE INTERACTIVO -->
+
+            <nav id="indice"
+                 class="documento-indice"
+                 aria-label="Índice del documento">
+
+                <h2>Índice</h2>
+
+                <ol>
+
+                    <li>
+                        <a href="#introduccion">Introducción</a>
+                    </li>
+
+                    <li>
+                        <a href="#que-es-la-autoria-de-los-elementos-multimedia">
+                            ¿Qué es la autoría de los elementos multimedia?
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#tipos-de-autoria">Tipos de autoría</a>
+                    </li>
+
+                    <li>
+                        <a href="#el-marco-legal-en-mexico">
+                            El marco legal en México
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#como-acreditar-la-autoria">
+                            Cómo acreditar la autoría
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#la-autoria-de-las-obras-audiovisuales">
+                            La autoría de las obras audiovisuales
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#conclusion">Conclusión</a>
+                    </li>
+
+                    <li>
+                        <a href="#fuentes">Bibliografía</a>
+                    </li>
+
+                </ol>
+
+            </nav>
+
+
+            <!-- INTRODUCCIÓN -->
+
+            <section id="introduccion">
+
+                <h2>Introducción</h2>
+
+                <p>Hoy es muy fácil copiar una imagen, descargar una canción o insertar un video en una presentación, pero detrás de cada uno de esos elementos hay una persona o un equipo que lo creó y que tiene derechos sobre él. La autoría de los elementos multimedia se refiere a quién crea, posee o tiene derechos sobre los textos, imágenes, audios, videos, animaciones y gráficos que se integran en un producto digital. Identificarla es indispensable para usar los recursos de forma legal, dar el crédito correcto y evitar el plagio o la infracción de derechos de autor.</p>
+
+                <figure class="documento-imagen pequena">
+
+                    <img src="img/autoria/copyrightSymbol.jpg"
+                         alt="Símbolo de derechos de autor (copyright)"
+                         loading="lazy">
+
+                </figure>
+
+                <p>Un elemento multimedia es cualquier recurso que combina distintos medios para comunicar información, ya sea texto, gráficos, imágenes, animación, sonido o video. Cuando se integran en una página web, una presentación, un curso en línea o una aplicación, cada uno debe tener una fuente y una autoría reconocibles. La autoría puede ser propia, de terceros o compartida entre varios creadores, y también existen recursos con licencia, como los publicados bajo Creative Commons, que se pueden usar bajo condiciones específicas, como reconocer al autor (Creative Commons, s. f.), y recursos de dominio público. Cada caso implica condiciones de uso distintas.</p>
+
+                <p>En México, la Ley Federal del Derecho de Autor (LFDA) establece que el autor es la persona física que ha creado una obra literaria y artística (LFDA, 1996, art. 12). La ley define el derecho de autor como el reconocimiento que hace el Estado en favor de todo creador de obras literarias y artísticas (art. 11), y señala que la protección se concede desde el momento en que la obra se fija en un soporte material (art. 5). Para la ley, fijar una obra incluye incorporarla en letras, sonidos, imágenes u otros elementos, o en sus representaciones digitales (art. 6), por lo que los recursos multimedia quedan dentro de esta protección. Esa protección se expresa en dos tipos de derechos: los morales, que reconocen al creador como autor de su obra, y los patrimoniales, que le permiten explotarla o autorizar a otros a hacerlo (art. 24).</p>
+
+            </section>
+
+
+            <!-- QUÉ ES LA AUTORÍA -->
+
+            <section id="que-es-la-autoria-de-los-elementos-multimedia">
+
+                <h2>¿Qué es la autoría de los elementos multimedia?</h2>
+
+                <p>Un producto multimedia se arma con recursos de distintos tipos: textos, imágenes, audios, videos, animaciones y gráficos. Cada uno de ellos lo hizo alguien, y la autoría es justo la respuesta a quién lo creó y quién puede decidir cómo se usa. No se limita a poner un nombre al pie de una imagen. De ella depende si un recurso se puede usar libremente, si hace falta pedir permiso, si hay que pagar o si basta con dar el crédito.</p>
+
+            </section>
+
+
+            <!-- TIPOS DE AUTORÍA -->
+
+            <section id="tipos-de-autoria">
+
+                <h2>Tipos de autoría</h2>
+
+                <p>Cuando el contenido lo crea la misma persona o el mismo equipo que hace el proyecto, hablamos de autoría propia, como una foto tomada para la presentación o un video grabado por el equipo. Si el recurso es de otra persona, empresa o institución, como una canción, una imagen de un banco de fotos o un video de YouTube, la autoría es de terceros. Aquí hay que tener cuidado, porque el titular de los derechos patrimoniales tiene el derecho exclusivo de explotar su obra o de autorizar a otros a hacerlo (Ley Federal del Derecho de Autor [LFDA], 1996, art. 24). Por eso, por regla general, usar una obra ajena requiere permiso o una licencia.</p>
+
+                <figure class="documento-imagen pequena">
+
+                    <img src="img/autoria/youTube.jpg"
+                         alt="Logotipo de YouTube"
+                         loading="lazy">
+
+                </figure>
+
+                <p>A veces una obra la hacen varias personas. La ley mexicana distingue entre las obras de colaboración, creadas por varios autores, y las colectivas, que nacen por iniciativa de una persona física o moral que las publica y las divulga bajo su dirección y su nombre (art. 4). Si la obra pertenece a varios coautores, los años de protección se cuentan desde la muerte del último (art. 29).</p>
+
+                <p>También hay contenido con licencia, en el que el autor permite usar su obra siempre que se cumplan ciertas condiciones. Las licencias Creative Commons funcionan así: se pueden combinar elementos como dar crédito al autor, no usar la obra con fines comerciales, no hacer obras derivadas o compartir lo que se haga bajo la misma licencia (Creative Commons, s. f.-b, s. f.-c). Por último está el dominio público. En México, los derechos patrimoniales duran toda la vida del autor y cien años más después de su muerte, y cuando pasan los plazos que marca la ley la obra pasa al dominio público (LFDA, 1996, art. 29).</p>
+
+            </section>
+
+
+            <!-- MARCO LEGAL -->
+
+            <section id="el-marco-legal-en-mexico">
+
+                <h2>El marco legal en México</h2>
+
+                <p>La LFDA dice que autor es la persona física que ha creado una obra literaria y artística (art. 12). Eso significa que una empresa no es autora en sentido legal, aunque sí puede tener los derechos patrimoniales, porque el titular de estos puede ser el autor, sus herederos o quien los adquiera (art. 25). La protección empieza desde que la obra se fija en un soporte material (art. 5), y la ley considera que fijar una obra incluye sus representaciones digitales (art. 6), así que los recursos multimedia también quedan cubiertos.</p>
+
+                <figure class="documento-imagen vertical">
+
+                    <img src="img/autoria/portadaConstitucionPoliticaMexico.png"
+                         alt="Portada de la Constitución Política de México"
+                         loading="lazy">
+
+                </figure>
+
+                <p>Los derechos de autor se dividen en dos grupos. Los morales son los que mantienen unido al autor con su obra, y la ley establece que es su único, primigenio y perpetuo titular (art. 18). Con ellos puede decidir si su obra se divulga y de qué manera, exigir que lo reconozcan como autor, pedir que se publique como obra anónima o con seudónimo, y oponerse a que la modifiquen de forma que la perjudique (art. 21). Los derechos patrimoniales, en cambio, le permiten explotar la obra de manera exclusiva o autorizar a otros para hacerlo (art. 24). Estos sí se pueden transmitir, aunque toda transmisión debe ser onerosa y temporal (art. 30). Por eso, haber descargado o comprado un recurso no siempre significa que se pueda usar en cualquier proyecto, y lo mejor es revisar qué derechos se cedieron o se licenciaron.</p>
+
+            </section>
+
+
+            <!-- ACREDITAR AUTORÍA -->
+
+            <section id="como-acreditar-la-autoria">
+
+                <h2>Cómo acreditar la autoría</h2>
+
+                <p>Cuando se incluye un recurso que no es propio, conviene anotar su título o descripción, el nombre del autor, la fecha en que se creó o publicó, el enlace de donde se obtuvo y el tipo de licencia con sus condiciones. Los créditos deben quedar a la vista, ya sea en la diapositiva, dentro del video o en una sección final del proyecto. Esto es una buena práctica y no algo que la ley exija así. Un crédito podría verse de esta forma: Fotografía: María López, 2026. Licencia Creative Commons BY 4.0. Recuperada de: [enlace].</p>
+
+                <p>Dar el crédito también es parte de la ética académica. En una conferencia de la UNAM sobre plagio, un especialista de la Universidad de Barcelona explicó que incluso los contenidos que se liberan para reutilizarse tienen condiciones, y que una de las más básicas es citar al autor (Gaceta UNAM, s. f.). La ley mexicana permite citar textos de obras ya divulgadas sin pedir autorización ni pagar, siempre que no se afecte la explotación normal de la obra y se cite la fuente (art. 148). Esta excepción tiene límites y no sirve como permiso general para usar imágenes, audios o videos de otras personas.</p>
+
+            </section>
+
+
+            <!-- OBRAS AUDIOVISUALES -->
+
+            <section id="la-autoria-de-las-obras-audiovisuales">
+
+                <h2>La autoría de las obras audiovisuales</h2>
+
+                <p>En un video o en una producción multimedia casi siempre participan varias personas. La ley reconoce como autores de una obra audiovisual al director realizador, a quienes escriben el argumento, la adaptación, el guion o los diálogos, a quienes componen la música, al fotógrafo y a quienes hacen las caricaturas y los dibujos animados (art. 97). Si los coautores no pactaron otra cosa, el director o realizador ejerce los derechos morales sobre la obra completa, sin quitarle a cada coautor los que le tocan por su aportación (art. 22).</p>
+
+                <figure class="documento-imagen">
+
+                    <img src="img/autoria/creditosPelicula.jpg"
+                         alt="Créditos de una película"
+                         loading="lazy">
+
+                </figure>
+
+                <p>Aparece además la figura del productor, que es la persona física o moral que tiene la iniciativa, la coordinación y la responsabilidad de la obra, o que la patrocina (art. 98). Salvo pacto en contrario, se le considera titular de los derechos patrimoniales de la obra en su conjunto (art. 97), aunque un contrato con los autores no significa por sí solo que se le ceda todo sin límites (art. 99). En la práctica, quien figura como autor del video y quien puede autorizar su uso económico no siempre son la misma persona.</p>
+
+            </section>
+
+
+            <!-- CONCLUSIÓN -->
+
+            <section id="conclusion">
+
+                <h2>Conclusión</h2>
+
+                <p>La autoría de los elementos multimedia es un tema que parece menor, pero influye en cualquier proyecto digital. Cada texto, imagen, audio, video o animación que se integra a una presentación, una página o una aplicación fue creado por alguien, y saber quién es esa persona determina cómo se puede usar el recurso. Durante el trabajo se vio que la autoría puede ser propia, de terceros o compartida entre varios creadores, y que también existen recursos con licencia y otros que ya están en el dominio público, cada uno con condiciones distintas.</p>
+
+                <p>En México, la Ley Federal del Derecho de Autor establece que el autor es la persona física que crea la obra y que su protección empieza desde que queda fijada en un soporte, sin importar que sea digital. Esa protección se divide en derechos morales, que mantienen unido al autor con su obra, y derechos patrimoniales, que le permiten explotarla o autorizar que otros lo hagan. Por eso descargar un recurso de internet no equivale a tener permiso de usarlo en cualquier proyecto. Antes hay que revisar de quién es, qué licencia tiene y qué condiciones impone. También quedó claro que acreditar la autoría es una práctica sencilla que evita problemas. Anotar el título, el autor, la fecha, la fuente y la licencia de cada recurso, y colocar los créditos de forma visible, permite dar el reconocimiento que corresponde y evitar el plagio. En las obras audiovisuales, donde participan directores, guionistas, compositores, fotógrafos y productores, esto cobra más importancia, porque quien aparece como autor y quien puede autorizar el uso económico de la obra no siempre son la misma persona.</p>
+
+            </section>
+
+
+            <!-- BIBLIOGRAFÍA -->
+
+            <section id="fuentes">
+
+                <h2>Bibliografía</h2>
+
+                <ul class="referencias">
+
+                    <li>
+                        Creative Commons. (s. f.-a). Atribución/Reconocimiento 4.0 Internacional (CC BY 4.0).
+                        <a href="https://creativecommons.org/licenses/by/4.0/legalcode.es"
+                           target="_blank"
+                           rel="noopener">
+                            https://creativecommons.org/licenses/by/4.0/legalcode.es
+                        </a>
+                    </li>
+
+                    <li>
+                        Creative Commons. (s. f.-b). Atribución/Reconocimiento-CompartirIgual 4.0 Internacional (CC BY-SA 4.0).
+                        <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode.es"
+                           target="_blank"
+                           rel="noopener">
+                            https://creativecommons.org/licenses/by-sa/4.0/legalcode.es
+                        </a>
+                    </li>
+
+                    <li>
+                        Creative Commons. (s. f.-c). Atribución/Reconocimiento-NoComercial-SinDerivados 4.0 Internacional (CC BY-NC-ND 4.0).
+                        <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.es"
+                           target="_blank"
+                           rel="noopener">
+                            https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.es
+                        </a>
+                    </li>
+
+                    <li>
+                        Gaceta UNAM. (s. f.). ¿Plagio en la producción académica? Entre los derechos de autor y la ética. Universidad Nacional Autónoma de México.
+                        <a href="https://www.gaceta.unam.mx/plagio-en-la-produccion-academica-entre-los-derechos-de-autor-y-la-etica/"
+                           target="_blank"
+                           rel="noopener">
+                            https://www.gaceta.unam.mx/plagio-en-la-produccion-academica-entre-los-derechos-de-autor-y-la-etica/
+                        </a>
+                    </li>
+
+                    <li>
+                        Ley Federal del Derecho de Autor [LFDA]. (1996, 24 de diciembre). Diario Oficial de la Federación. Última reforma publicada el 14 de mayo de 2026.
+                        <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LFDA.pdf"
+                           target="_blank"
+                           rel="noopener">
+                            https://www.diputados.gob.mx/LeyesBiblio/pdf/LFDA.pdf
+                        </a>
+                    </li>
+
+                </ul>
+
+            </section>
+
+
+        </article>
+
+
+        <!-- =========================================
+             CONTROLES FLOTANTES
+        ========================================== -->
+
+        <div class="controles-flotantes">
+
+            <!-- BOTÓN ÍNDICE -->
+
+            <a class="boton-indice boton-indice-superior"
+               href="#indice"
+               aria-label="Volver al índice">
+
+                ↑ Índice
+
+            </a>
+
+
+            <!-- REPRODUCTOR  -->
+
+            <div class="reproductor-bios">
+
+                <audio id="audio-bios" preload="none">
+
+                    <source src="audio/BIOS.mp3" type="audio/mpeg">
+
+                    Tu navegador no admite la reproducción de audio.
+
+                </audio>
+
+                <button id="boton-bios"
+                        class="boton-bios"
+                        type="button"
+                        aria-label="Reproducir BIOS"
+                        aria-pressed="false">
+
+                    <span class="icono-bios" id="icono-bios">▶</span>
+
+                    <span id="texto-bios">Reproducir</span>
+
+                </button>
+
+            </div>
+
+
+            <!-- BOTÓN VOLVER AL CARRUSEL -->
+
+            <a class="boton-indice"
+               href="tercerUnidad.html">
+
+                ← Volver al carrusel
+
+            </a>
+
+        </div>
+
+
+    </main>
+
+
+    <!-- =========================
+         PIE DE PÁGINA
+    ========================== -->
+
+    <footer class="footer-mtc">
+
+        <div class="footer-contenido">
+
+            <img src="img/EscudoActualizado.png"
+                 alt="IPN"
+                 class="escudo-footer">
+
+            <div class="footer-informacion">
+
+                <h3>MTC</h3>
+
+                <p>Multimedia, Tecnología y Ciencia</p>
+
+                <p>Proyecto de Herramientas Multimedia 2CV21</p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-inferior">
+
+            <p>© 2026 MTC. Todos los derechos reservados.</p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================================
+         FONDO ANIMADO VANTA
+    ========================================== -->
+
+    <script src="js/vanta/three.min.js"></script>
+    <script src="js/vanta/vanta.net.min.js"></script>
+    <script src="js/fondo-vanta.js"></script>
+
+
+    <!-- JAVASCRIPT DE TRADUCCIÓN -->
+
+    <script src="js/idioma.js"></script>
+
+
+    <!-- =========================================
+         MENÚ DESPLEGABLE DE TRABAJOS
+    ========================================== -->
+
+    <script>
+
+        (() => {
+
+            const menu = document.querySelector(".menu-desplegable");
+
+            if (!menu) return;
+
+            document.addEventListener("click", (e) => {
+
+                if (!menu.contains(e.target) || e.target.closest(".submenu a")) {
+
+                    menu.open = false;
+
+                }
+
+            });
+
+            document.addEventListener("keydown", (e) => {
+
+                if (e.key === "Escape" && menu.open) {
+
+                    menu.open = false;
+
+                    menu.querySelector("summary").focus();
+
+                }
+
+            });
+
+        })();
+
+    </script>
+
+
+    <!-- =========================================
+         REPRODUCTOR BIOS
+         Control de reproducción y pausa
+    ========================================== -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const audio = document.getElementById("audio-bios");
+            const boton = document.getElementById("boton-bios");
+            const icono = document.getElementById("icono-bios");
+
+            if (!audio || !boton) return;
+
+
+            // Activar o pausar el audio
+
+            boton.addEventListener("click", async () => {
+
+                if (audio.paused) {
+
+                    try {
+
+                        await audio.play();
+
+                        boton.classList.add("reproduciendo");
+
+                        boton.setAttribute("aria-label", "Pausar BIOS");
+                        boton.setAttribute("aria-pressed", "true");
+
+                    } catch (error) {
+
+                        console.error("No se pudo reproducir el audio:", error);
+
+                        boton.classList.remove("reproduciendo");
+
+                        boton.setAttribute("aria-label", "Reproducir BIOS");
+                        boton.setAttribute("aria-pressed", "false");
+
+                    }
+
+                } else {
+
+                    audio.pause();
+
+                    boton.classList.remove("reproduciendo");
+
+                    boton.setAttribute("aria-label", "Reproducir BIOS");
+                    boton.setAttribute("aria-pressed", "false");
+
+                }
+
+            });
+
+
+            // Restablecer el botón cuando termina el audio
+
+            audio.addEventListener("ended", () => {
+
+                boton.classList.remove("reproduciendo");
+
+                boton.setAttribute("aria-label", "Reproducir BIOS");
+                boton.setAttribute("aria-pressed", "false");
+
+            });
+
+
+            // Mantener sincronizado el estado del botón
+
+            audio.addEventListener("pause", () => {
+
+                boton.classList.remove("reproduciendo");
+
+                boton.setAttribute("aria-label", "Reproducir BIOS");
+                boton.setAttribute("aria-pressed", "false");
+
+            });
+
+            audio.addEventListener("play", () => {
+
+                boton.classList.add("reproduciendo");
+
+                boton.setAttribute("aria-label", "Pausar BIOS");
+                boton.setAttribute("aria-pressed", "true");
+
+            });
+
+        });
+
+    </script>
+
+
+</body>
+
+</html>
