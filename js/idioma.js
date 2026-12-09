@@ -1183,9 +1183,9 @@ const traduccionesMTC = {
     "Documentación del ejemplo de Realidad Aumentada":
         "Documentation for the Augmented Reality example",
 
-
-    "Politécnico, fragua encendida con la chispa del genio creador, en ti forja su nueva estructura nuestra noble y pujante nación. Mueve al hombre tu fe constructiva, se oye el ritmo de su despertar, sinfonía de las urbes fabriles, alma agreste de un himno rural. En la aurora de un día venturoso te dio vida la Revolución; una estrella te puso en las manos, ¡que no apague su limpio fulgor! Corazón valeroso y ardiente que edificas baluarte de paz, solidaria su acción con tus filas, vive el pueblo tu hermosa verdad. Su libertad México crea, surge la Patria, nace la luz; nos convoca tu voz Politécnico, nos conduce tu amor, juventud. Su libertad México crea, surge la Patria, nace la luz; nos convoca tu voz Politécnico, nos conduce tu amor, juventud.":
-        "Polytechnic, forge ignited with the spark of creative genius, in you forges its new structure our noble and thriving nation. Your constructive faith moves man, the rhythm of his awakening is heard, symphony of factory cities, rugged soul of a rural anthem. At the dawn of a fortunate day, the Revolution gave you life; a star placed you in your hands, may it not extinguish its pure radiance! Brave and burning heart that builds a bastion of peace, its action is supportive with your ranks, the people live your beautiful truth. Mexico creates its freedom, the Homeland arises, light is born; your voice calls us Polytechnic, your love, youth, leads us. Mexico creates its freedom, the Homeland arises, light is born; your Polytechnic voice calls us together, your love leads us, youth."
+    // HIMNO (la letra va en js/himno.js con data-en)
+    "Toca una línea para ir a ese momento del himno.":
+        "Tap a line to jump to that moment of the anthem."
 };
 
 

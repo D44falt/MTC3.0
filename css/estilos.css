@@ -2145,65 +2145,6 @@ html:has(body.modo-oscuro) {
     color: #23c483 !important;
     -webkit-text-fill-color: #23c483 !important;
 }
-/* =========================================
-   CARRUSEL DE TRABAJOS
-========================================= */
-.carrusel {
-    margin-top: 20px;
-    text-align: center;
-}
-.carrusel-barra {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 14px;
-}
-.carrusel-marco {
-    display: block;
-    width: 100%;
-    height: 70vh;
-    min-height: 320px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 10px;
-    background: #ffffff;
-}
-.carrusel-lista {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 16px 0;
-}
-.carrusel-lista a {
-    padding: 7px 14px;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 20px;
-    color: #ffffff;
-    font-size: 13px;
-    text-decoration: none;
-    transition: 0.3s;
-}
-.carrusel-lista a:hover,
-.carrusel-lista a[aria-current="true"] {
-    background: #23c483;
-    border-color: #23c483;
-    color: #000000;
-}
-.carrusel-lista a:focus-visible {
-    outline: 2px solid #23c483;
-    outline-offset: 3px;
-}
-@media (max-width: 520px) {
-    .carrusel-barra {
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-    .carrusel-titulo {
-        order: -1;
-        width: 100%;
-    }
-}
 
 
 /* =========================================
@@ -2272,794 +2213,78 @@ html:has(body.modo-oscuro) {
 
 
 
-/* =========================================
-   CARRUSEL 3D - DISEÑO MTC
-========================================= */
-
-/* =========================================================
-   1. CONTENEDOR GENERAL
-========================================================= */
+/* Carrusel */
 
 :root body .carrusel {
-
-    width: 100%;
-    margin: 35px auto 15px;
-
-    text-align: center;
-
     --carrusel-acento: #23c483;
-    --carrusel-fondo: #171d19;
-    --carrusel-borde: #344139;
-
-}
-
-
-/* =========================================================
-   2. BARRA DE NAVEGACIÓN
-========================================================= */
-
-:root body .carrusel-barra {
-
-    display: flex;
-
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 20px;
+    --carrusel-borde: #303832;
+    --carrusel-panel: #171d19;
 
     width: 100%;
-
-    margin-bottom: 25px;
-
-}
-
-
-/* Título de la tarjeta seleccionada */
-
-:root body .carrusel-titulo {
-
-    flex: 1;
-
-    margin: 0;
-
-    color: var(--carrusel-acento);
-
-    font-size: clamp(16px, 2vw, 21px);
-
-    font-weight: 700;
-
-    text-align: center;
-
-}
-
-
-/* Botones anterior y siguiente */
-
-:root body .carrusel-barra .carrusel-anterior,
-:root body .carrusel-barra .carrusel-siguiente {
-
-    min-width: 105px;
-
-    cursor: pointer;
-
-    font-size: 14px;
-
-}
-
-
-/* =========================================================
-   3. ESCENARIO 3D
-========================================================= */
-
-:root body .carrusel-escenario {
-
-    position: relative;
-
-    width: 100%;
-
-    height: 430px;
-
-    margin: 0 auto;
-
-    perspective: 1200px;
-
-    perspective-origin: center center;
-
-    display: flex;
-
-    justify-content: center;
-    align-items: center;
-
-    overflow: hidden;
-
-}
-
-
-/* =========================================================
-   4. CONTENEDOR DE LAS TARJETAS
-========================================================= */
-
-:root body .carrusel-lista {
-
-    position: relative;
-
-    width: 100%;
-    height: 100%;
-
-    display: flex;
-
-    justify-content: center;
-    align-items: center;
-
-    transform-style: preserve-3d;
-
-}
-
-
-/* =========================================================
-   5. TARJETAS INDIVIDUALES
-========================================================= */
-
-:root body .carrusel-tarjeta {
-
-    position: absolute;
-
-    display: flex;
-
-    flex-direction: column;
-
-    width: 290px;
-    height: 365px;
-
-    overflow: hidden;
-
-    border: 1px solid var(--carrusel-borde);
-
-    border-radius: 16px;
-
-    background: var(--carrusel-fondo);
-
-    color: #eeeeee;
-
-    text-decoration: none;
-
-    text-align: left;
-
-    box-shadow:
-        0 15px 35px rgba(0, 0, 0, 0.35);
-
-    transform-style: preserve-3d;
-
-    transition:
-        transform 650ms cubic-bezier(0.2, 0.75, 0.25, 1),
-        opacity 500ms ease,
-        filter 500ms ease,
-        border-color 500ms ease,
-        box-shadow 500ms ease;
-
-    cursor: pointer;
-
-    /*
-        Evita que las tarjetas laterales
-        interfieran con elementos externos.
-    */
-
-    -webkit-tap-highlight-color: transparent;
-
-}
-
-
-/* =========================================================
-   6. TARJETA CENTRAL
-========================================================= */
-
-:root body .carrusel-tarjeta.tarjeta-activa {
-
-    z-index: 5;
-
-    opacity: 1;
-
-    filter: none;
-
-    border-color: var(--carrusel-acento);
-
-    box-shadow:
-        0 20px 55px rgba(0, 0, 0, 0.50),
-        0 0 22px rgba(35, 196, 131, 0.13);
-
-    transform:
-        translateX(0)
-        translateZ(100px)
-        rotateY(0deg)
-        scale(1);
-
-}
-
-
-/* Efecto al pasar el cursor sobre la tarjeta central */
-
-:root body .carrusel-tarjeta.tarjeta-activa:hover {
-
-    border-color: #54e0a6;
-
-    box-shadow:
-        0 25px 65px rgba(0, 0, 0, 0.55),
-        0 0 28px rgba(35, 196, 131, 0.25);
-
-    transform:
-        translateX(0)
-        translateZ(120px)
-        rotateY(0deg)
-        scale(1.025);
-
-}
-
-
-/* =========================================================
-   7. TARJETA IZQUIERDA
-========================================================= */
-
-:root body .carrusel-tarjeta.tarjeta-izquierda {
-
-    z-index: 3;
-
-    opacity: 0.78;
-
-    filter: brightness(0.65);
-
-    transform:
-        translateX(-245px)
-        translateZ(-100px)
-        rotateY(25deg)
-        scale(0.82);
-
-}
-
-
-/* Efecto al pasar el cursor por la tarjeta izquierda */
-
-:root body .carrusel-tarjeta.tarjeta-izquierda:hover {
-
-    opacity: 0.95;
-
-    filter: brightness(0.9);
-
-    border-color: var(--carrusel-acento);
-
-    transform:
-        translateX(-245px)
-        translateZ(-60px)
-        rotateY(20deg)
-        scale(0.86);
-
-}
-
-
-/* =========================================================
-   8. TARJETA DERECHA
-========================================================= */
-
-:root body .carrusel-tarjeta.tarjeta-derecha {
-
-    z-index: 3;
-
-    opacity: 0.78;
-
-    filter: brightness(0.65);
-
-    transform:
-        translateX(245px)
-        translateZ(-100px)
-        rotateY(-25deg)
-        scale(0.82);
-
-}
-
-
-/* Efecto al pasar el cursor por la tarjeta derecha */
-
-:root body .carrusel-tarjeta.tarjeta-derecha:hover {
-
-    opacity: 0.95;
-
-    filter: brightness(0.9);
-
-    border-color: var(--carrusel-acento);
-
-    transform:
-        translateX(245px)
-        translateZ(-60px)
-        rotateY(-20deg)
-        scale(0.86);
-
-}
-
-
-/* =========================================================
-   9. TARJETAS FUERA DE VISTA
-========================================================= */
-
-:root body .carrusel-tarjeta.tarjeta-oculta {
-
-    z-index: 0;
-
-    opacity: 0;
-
-    pointer-events: none;
-
-    transform:
-        translateZ(-300px)
-        scale(0.5);
-
-}
-
-
-/* =========================================================
-   10. ESPACIO PARA LAS IMÁGENES
-========================================================= */
-
-:root body .carrusel-imagen {
-
-    position: relative;
-
-    width: 100%;
-
-    height: 215px;
-
-    flex-shrink: 0;
-
-    overflow: hidden;
-
-    background:
-        linear-gradient(
-            135deg,
-            #202a24,
-            #101511
-        );
-
-}
-
-
-/*
-    Imagen de cada tarjeta.
-
-    object-fit: cover hace que la imagen ocupe
-    el espacio disponible sin deformarse.
-
-    Si la imagen es más grande o más pequeña,
-    se recorta lo necesario para conservar
-    las proporciones.
-*/
-
-:root body .carrusel-imagen img {
-
-    display: block;
-
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-
-    transition:
-        transform 600ms ease,
-        filter 600ms ease;
-
-}
-
-
-/* Zoom suave en la tarjeta central */
-
-:root body .tarjeta-activa .carrusel-imagen img {
-
-    transform: scale(1);
-
-}
-
-
-:root body .tarjeta-activa:hover .carrusel-imagen img {
-
-    transform: scale(1.07);
-
-}
-
-
-/* =========================================================
-   11. INFORMACIÓN DE LAS TARJETAS
-========================================================= */
-
-:root body .carrusel-informacion {
-
-    display: flex;
-
-    flex-direction: column;
-
-    justify-content: space-between;
-
-    flex: 1;
-
-    padding: 17px 19px 18px;
-
-    background: #171d19;
-
-}
-
-
-/* Número de identificación */
-
-:root body .carrusel-numero {
-
-    display: block;
-
-    margin-bottom: 7px;
-
-    color: var(--carrusel-acento);
-
-    font-size: 12px;
-
-    font-weight: 800;
-
-    letter-spacing: 2px;
-
-}
-
-
-/* Nombre del trabajo */
-
-:root body .carrusel-informacion h4 {
-
-    margin: 0;
-
-    color: #f0f4f1;
-
-    font-size: 17px;
-
-    font-weight: 700;
-
-    line-height: 1.35;
-
-}
-
-
-/* =========================================================
-   12. INDICACIÓN DE INTERACCIÓN
-========================================================= */
-
-:root body .carrusel-indicacion {
-
-    display: flex;
-
-    align-items: center;
-    justify-content: space-between;
-
-    margin-top: 13px;
-
-    padding-top: 10px;
-
-    border-top: 1px solid rgba(255, 255, 255, 0.10);
-
-    color: var(--carrusel-acento);
-
-    font-size: 12px;
-
-    font-weight: 700;
-
-    letter-spacing: 0.3px;
-
-    transition:
-        color 250ms ease,
-        padding 250ms ease;
-
-}
-
-
-/* Flecha de la indicación */
-
-:root body .carrusel-indicacion span {
-
-    font-size: 19px;
-
-    transition: transform 250ms ease;
-
-}
-
-
-/* Movimiento de la flecha al pasar el cursor */
-
-:root body .carrusel-tarjeta:hover .carrusel-indicacion span {
-
-    transform: translateX(5px);
-
-}
-
-
-/* =========================================================
-   13. INDICADOR DE FOCO
-========================================================= */
-
-:root body .carrusel-tarjeta:focus-visible {
-
-    outline: 3px solid var(--carrusel-acento);
-
-    outline-offset: 5px;
-
-}
-
-
-/* =========================================================
-   14. TEXTO DE AYUDA
-========================================================= */
-
-:root body .carrusel-ayuda {
-
-    margin: 15px auto 12px;
-
-    color: #a2aaa4;
-
-    font-size: 13px;
-
-    text-align: center;
-
-}
-
-
-/* =========================================================
-   15. BARRA DE PROGRESO
-========================================================= */
-
-:root body .carrusel-progreso {
-
-    width: 100%;
-
-    max-width: 260px;
-
-    height: 4px;
-
-    margin: 0 auto;
-
-    overflow: hidden;
-
-    border-radius: 10px;
-
-    background: #303a33;
-
-}
-
-
-/* Parte verde que representa la posición actual */
-
-:root body .carrusel-progreso-activo {
-
-    display: block;
-
-    width: 0%;
-
-    height: 100%;
-
-    border-radius: inherit;
-
-    background: var(--carrusel-acento);
-
-    transition: width 450ms ease;
-
-}
-
-
-/* =========================================================
-   16. RESPONSIVE - TABLETAS
-========================================================= */
-
-@media (max-width: 800px) {
-
-    :root body .carrusel-escenario {
-
-        height: 390px;
-
-    }
-
-    :root body .carrusel-tarjeta {
-
-        width: 260px;
-
-        height: 340px;
-
-    }
-
-    :root body .carrusel-imagen {
-
-        height: 195px;
-
-    }
-
-    :root body .carrusel-tarjeta.tarjeta-izquierda {
-
-        transform:
-            translateX(-190px)
-            translateZ(-100px)
-            rotateY(23deg)
-            scale(0.78);
-
-    }
-
-    :root body .carrusel-tarjeta.tarjeta-derecha {
-
-        transform:
-            translateX(190px)
-            translateZ(-100px)
-            rotateY(-23deg)
-            scale(0.78);
-
-    }
-
-}
-
-
-/* =========================================================
-   17. RESPONSIVE - CELULARES
-========================================================= */
-
-@media (max-width: 560px) {
-
-    :root body .carrusel-barra {
-
-        gap: 8px;
-
-    }
-
-    :root body .carrusel-barra .carrusel-anterior,
-    :root body .carrusel-barra .carrusel-siguiente {
-
-        min-width: 42px;
-
-        padding: 9px 11px;
-
-    }
-
-    :root body .carrusel-titulo {
-
-        font-size: 14px;
-
-    }
-
-    :root body .carrusel-escenario {
-
-        height: 365px;
-
-    }
-
-    :root body .carrusel-tarjeta {
-
-        width: 235px;
-
-        height: 320px;
-
-    }
-
-    :root body .carrusel-imagen {
-
-        height: 180px;
-
-    }
-
-    :root body .carrusel-informacion {
-
-        padding: 14px;
-
-    }
-
-    :root body .carrusel-informacion h4 {
-
-        font-size: 15px;
-
-    }
-
-    :root body .carrusel-tarjeta.tarjeta-izquierda {
-
-        transform:
-            translateX(-145px)
-            translateZ(-120px)
-            rotateY(22deg)
-            scale(0.68);
-
-    }
-
-    :root body .carrusel-tarjeta.tarjeta-derecha {
-
-        transform:
-            translateX(145px)
-            translateZ(-120px)
-            rotateY(-22deg)
-            scale(0.68);
-
-    }
-
-    :root body .carrusel-ayuda {
-
-        max-width: 300px;
-
-        font-size: 12px;
-
-    }
-
-}
-
-
-/* =========================================================
-   18. PREFERENCIA DE MOVIMIENTO REDUCIDO
-========================================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-    :root body .carrusel-tarjeta,
-    :root body .carrusel-imagen img,
-    :root body .carrusel-progreso-activo {
-
-        transition: none !important;
-
-    }
-
-}
-
-
-
-/* =========================================
-   CARRUSEL 3D MTC - COVERFLOW
-   Rediseño de las tarjetas de la 3ra unidad
-========================================= */
-
-/* Contenedor general */
-:root body .carrusel {
-    width: 100%;
-    margin-top: 25px;
+    margin: 25px auto 15px;
     text-align: center;
     perspective: 1200px;
 }
 
-/* Barra de navegación */
+/* Barra */
+
 :root body .carrusel-barra {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 15px;
+    width: 100%;
     margin-bottom: 20px;
 }
 
-/* Título del trabajo seleccionado */
 :root body .carrusel-titulo {
     flex: 1;
-    color: #23c483 !important;
+    margin: 0;
+    color: var(--carrusel-acento) !important;
     font-size: 17px;
     font-weight: 700;
     text-align: center;
 }
 
-/* Escenario donde giran las tarjetas */
-:root body .carrusel-escenario {
-    position: relative;
-    width: 100%;
-    height: 460px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-    perspective: 1200px;
+:root body .carrusel-barra .boton-ver {
+    flex-shrink: 0;
 }
 
-/* Lista de tarjetas */
-:root body .carrusel-lista {
+:root body .carrusel-barra .carrusel-anterior,
+:root body .carrusel-barra .carrusel-siguiente {
+    min-width: 105px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Escenario */
+
+:root body .carrusel-escenario {
     position: relative;
-    width: 100%;
-    height: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
+    width: 100%;
+    height: 460px;
+    margin: 0 auto;
+    overflow: hidden;
+    perspective: 1200px;
+    perspective-origin: center center;
+}
+
+:root body .carrusel-lista {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
     margin: 0;
     padding: 0;
     transform-style: preserve-3d;
 }
 
-/* =========================================
-   TARJETAS INDIVIDUALES
-========================================= */
+/* Tarjeta */
 
 :root body .carrusel-tarjeta {
     position: absolute;
@@ -3071,11 +2296,14 @@ html:has(body.modo-oscuro) {
     overflow: hidden;
 
     background: #000000 !important;
-    border: 1px solid #303832 !important;
+    border: 1px solid var(--carrusel-borde) !important;
     border-radius: 14px;
-
     color: #ffffff !important;
+
+    text-align: left;
     text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
 
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
 
@@ -3087,18 +2315,15 @@ html:has(body.modo-oscuro) {
         opacity 450ms ease,
         filter 450ms ease,
         box-shadow 450ms ease;
-
-    cursor: pointer;
 }
 
-/* =========================================
-   TARJETA CENTRAL
-========================================= */
+/* Posición: centro */
 
 :root body .carrusel-tarjeta.tarjeta-activa {
     z-index: 5;
     opacity: 1;
     filter: brightness(1);
+    border-color: var(--carrusel-acento) !important;
 
     transform:
         translateX(0)
@@ -3106,16 +2331,24 @@ html:has(body.modo-oscuro) {
         rotateY(0deg)
         scale(1);
 
-    border-color: #23c483 !important;
-
     box-shadow:
         0 20px 45px rgba(0, 0, 0, 0.55),
         0 0 18px rgba(35, 196, 131, 0.12);
 }
 
-/* =========================================
-   TARJETA IZQUIERDA
-========================================= */
+:root body .carrusel-tarjeta.tarjeta-activa:hover {
+    transform:
+        translateX(0)
+        translateZ(120px)
+        rotateY(0deg)
+        scale(1.025);
+
+    box-shadow:
+        0 22px 50px rgba(0, 0, 0, 0.6),
+        0 0 22px rgba(35, 196, 131, 0.2);
+}
+
+/* Posición: izquierda */
 
 :root body .carrusel-tarjeta.tarjeta-izquierda {
     z-index: 3;
@@ -3129,9 +2362,18 @@ html:has(body.modo-oscuro) {
         scale(0.82);
 }
 
-/* =========================================
-   TARJETA DERECHA
-========================================= */
+:root body .carrusel-tarjeta.tarjeta-izquierda:hover {
+    opacity: 0.95;
+    filter: brightness(0.85);
+
+    transform:
+        translateX(-245px)
+        translateZ(-60px)
+        rotateY(20deg)
+        scale(0.86);
+}
+
+/* Posición: derecha */
 
 :root body .carrusel-tarjeta.tarjeta-derecha {
     z-index: 3;
@@ -3145,71 +2387,80 @@ html:has(body.modo-oscuro) {
         scale(0.82);
 }
 
-/* Tarjetas que no están a los lados */
+:root body .carrusel-tarjeta.tarjeta-derecha:hover {
+    opacity: 0.95;
+    filter: brightness(0.85);
+
+    transform:
+        translateX(245px)
+        translateZ(-60px)
+        rotateY(-20deg)
+        scale(0.86);
+}
+
+/* Posición: oculta (la usa el JS con 4 o más tarjetas) */
+
 :root body .carrusel-tarjeta.tarjeta-oculta {
     z-index: 1;
     opacity: 0;
     pointer-events: none;
+
     transform:
         translateZ(-300px)
         scale(0.5);
 }
 
-/* =========================================
-   ESPACIO PARA LAS IMÁGENES
-========================================= */
+/* Imagen */
 
 :root body .carrusel-imagen {
+    position: relative;
+    flex-shrink: 0;
     width: 100%;
     height: 230px;
-    flex-shrink: 0;
     overflow: hidden;
 
-    background: #171d19;
-    border: 1px solid #303832;
+    background: var(--carrusel-panel);
+    border: 1px solid var(--carrusel-borde);
     border-radius: 9px;
 }
 
-/* Imagen */
 :root body .carrusel-imagen img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-
     transition: transform 500ms ease;
 }
 
-/* Zoom discreto en la tarjeta central */
 :root body .tarjeta-activa .carrusel-imagen img {
     transform: scale(1.035);
 }
 
-/* =========================================
-   INFORMACIÓN DE LAS TARJETAS
-========================================= */
+:root body .tarjeta-activa:hover .carrusel-imagen img {
+    transform: scale(1.07);
+}
+
+/* Información */
 
 :root body .carrusel-informacion {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     flex: 1;
-
     padding: 17px 8px 8px;
+    background: var(--carrusel-panel);
     text-align: left;
 }
 
-/* Número de tarjeta */
 :root body .carrusel-numero {
+    display: block;
     margin-bottom: 8px;
-
-    color: #23c483 !important;
+    color: var(--carrusel-acento) !important;
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 2px;
 }
 
-/* Nombre del trabajo */
 :root body .carrusel-informacion h4 {
     margin: 0;
     color: #ffffff !important;
@@ -3218,56 +2469,37 @@ html:has(body.modo-oscuro) {
     line-height: 1.4;
 }
 
-/* Indicación de interacción */
+/* display: flex es necesario para que el transform funcione */
 :root body .carrusel-indicacion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     margin-top: auto;
     padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
 
-    color: #23c483 !important;
+    color: var(--carrusel-acento) !important;
     font-size: 12px;
     font-weight: 600;
+    letter-spacing: 0.3px;
 
     transition:
         color 250ms ease,
         transform 250ms ease;
 }
 
-/* La indicación se desplaza ligeramente al pasar el cursor */
 :root body .tarjeta-activa:hover .carrusel-indicacion {
     transform: translateX(5px);
 }
 
-/* Hover de la tarjeta central */
-:root body .carrusel-tarjeta.tarjeta-activa:hover {
-    box-shadow:
-        0 22px 50px rgba(0, 0, 0, 0.6),
-        0 0 22px rgba(35, 196, 131, 0.2);
-}
+/* Foco */
 
-/* Las tarjetas laterales indican que son seleccionables */
-:root body .carrusel-tarjeta.tarjeta-izquierda:hover,
-:root body .carrusel-tarjeta.tarjeta-derecha:hover {
-    opacity: 0.95;
-    filter: brightness(0.85);
-}
-
-/* Accesibilidad */
 :root body .carrusel-tarjeta:focus-visible {
-    outline: 2px solid #23c483;
+    outline: 2px solid var(--carrusel-acento);
     outline-offset: 5px;
 }
 
-/* =========================================
-   BOTONES ANTERIOR Y SIGUIENTE
-========================================= */
-
-:root body .carrusel-barra .boton-ver {
-    flex-shrink: 0;
-}
-
-/* =========================================
-   RESPONSIVE - TABLET
-========================================= */
+/* Tablet */
 
 @media (max-width: 800px) {
 
@@ -3299,12 +2531,18 @@ html:has(body.modo-oscuro) {
             rotateY(-25deg)
             scale(0.78);
     }
-
 }
 
-/* =========================================
-   RESPONSIVE - CELULARES
-========================================= */
+/* Celular */
+
+@media (max-width: 560px) {
+
+    :root body .carrusel-barra .carrusel-anterior,
+    :root body .carrusel-barra .carrusel-siguiente {
+        min-width: 42px;
+        padding: 9px 11px;
+    }
+}
 
 @media (max-width: 520px) {
 
@@ -3318,6 +2556,11 @@ html:has(body.modo-oscuro) {
         flex: 0 0 100%;
         width: 100%;
         margin-bottom: 8px;
+    }
+
+    :root body .carrusel-barra .boton-ver {
+        padding: 12px 17px;
+        font-size: 10px;
     }
 
     :root body .carrusel-escenario {
@@ -3357,10 +2600,14 @@ html:has(body.modo-oscuro) {
             rotateY(-22deg)
             scale(0.72);
     }
+}
 
-    :root body .carrusel-barra .boton-ver {
-        padding: 12px 17px;
-        font-size: 10px;
+/* Movimiento reducido */
+
+@media (prefers-reduced-motion: reduce) {
+
+    :root body .carrusel-tarjeta,
+    :root body .carrusel-imagen img {
+        transition: none !important;
     }
-
 }

@@ -5,38 +5,40 @@
 
 (() => {
     /* ---------- 1. LETRA (editable) ----------
+       Cada línea es [español, inglés]. El inglés se muestra al
+       cambiar el sitio a EN (lo aplica js/idioma.js con data-en).
        Si la grabación repite el coro en otro lugar, agrega o quita
        un { coro: true, lineas: CORO } en el orden en que suena. */
     const CORO = [
-        "Su libertad",
-        "México crea,",
-        "surge la Patria",
-        "nace la luz;",
-        "nos convoca tu voz, Politécnico,",
-        "nos conduce tu amor, juventud."
+        ["Su libertad", "Its freedom"],
+        ["México crea,", "Mexico creates,"],
+        ["surge la Patria", "the Homeland rises,"],
+        ["nace la luz;", "the light is born;"],
+        ["nos convoca tu voz, Politécnico,", "your voice calls us, Polytechnic,"],
+        ["nos conduce tu amor, juventud.", "your love guides us, youth."]
     ];
 
     const ESTROFAS = [
         { lineas: [
-            "Politécnico, fragua encendida",
-            "con la chispa del genio creador",
-            "en ti forja su nueva estructura",
-            "nuestra noble y pujante nación.",
-            "En la aurora de un día venturoso",
-            "te dio vida la Revolución;",
-            "una estrella te puso en las manos,",
-            "¡que no apague su limpio fulgor!"
+            ["Politécnico, fragua encendida", "Polytechnic, forge ablaze"],
+            ["con la chispa del genio creador", "with the spark of creative genius,"],
+            ["en ti forja su nueva estructura", "in you it forges its new structure,"],
+            ["nuestra noble y pujante nación.", "our noble and thriving nation."],
+            ["En la aurora de un día venturoso", "At the dawn of a fortunate day"],
+            ["te dio vida la Revolución;", "the Revolution gave you life;"],
+            ["una estrella te puso en las manos,", "it placed a star in your hands,"],
+            ["¡que no apague su limpio fulgor!", "may its pure glow never go out!"]
         ] },
         { coro: true, lineas: CORO },
         { lineas: [
-            "Mueve al hombre tu fe constructiva",
-            "se oye el ritmo de su despertar,",
-            "sinfonía de las urbes fabriles",
-            "alma agreste de un himno rural.",
-            "Corazón valeroso y ardiente",
-            "que edificas baluarte de paz",
-            "solidaria su acción con tus filas",
-            "vive el pueblo tu hermosa verdad."
+            ["Mueve al hombre tu fe constructiva", "Your constructive faith moves mankind,"],
+            ["se oye el ritmo de su despertar,", "the rhythm of its awakening is heard,"],
+            ["sinfonía de las urbes fabriles", "symphony of the factory cities,"],
+            ["alma agreste de un himno rural.", "rustic soul of a rural hymn."],
+            ["Corazón valeroso y ardiente", "Brave and burning heart"],
+            ["que edificas baluarte de paz", "that builds a bastion of peace,"],
+            ["solidaria su acción con tus filas", "its action in solidarity with your ranks,"],
+            ["vive el pueblo tu hermosa verdad.", "the people live your beautiful truth."]
         ] },
         { coro: true, lineas: CORO }
     ];
@@ -69,12 +71,14 @@
             const et = document.createElement("span");
             et.className = "etiqueta-coro";
             et.textContent = "Coro";
+            et.dataset.en = "Chorus";
             bloque.appendChild(et);
         }
-        e.lineas.forEach((texto) => {
+        e.lineas.forEach(([texto, textoEn]) => {
             const d = document.createElement("div");
             d.className = "linea";
             d.textContent = texto;
+            d.dataset.en = textoEn;
             d.dataset.i = lineasEl.length;
             bloque.appendChild(d);
             lineasEl.push(d);
