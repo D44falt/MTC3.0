@@ -1,22 +1,36 @@
 /* =========================================
-   HIMNO DEL IPN - Letra sincronizada
-   (se carga solo en himnoIpn.html)
+   HIMNO DEL IPN 
 ========================================= */
 
 /* ===== Letra sincronizada ===== */
 .letra-sync {
     position: relative;
-    max-height: min(60vh, 440px);
+    max-height: 110px;
     overflow-y: auto;
-    padding: 150px 12px;
+    padding: 18px 12px;
     text-align: center;
-    -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
-            mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+
+    -webkit-mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent);
+            mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent);
+
     scrollbar-width: thin;
 }
-.letra-sync:focus-visible { outline: 2px solid #23c483; outline-offset: 4px; }
 
-.letra-sync .bloque { margin-bottom: 30px; }
+.letra-sync .linea {
+    padding: 3px 8px;
+    font-size: clamp(15px, 2.2vw, 19px);
+    line-height: 1.5;
+}
+
+.letra-sync:focus-visible {
+    outline: 2px solid #23c483;
+    outline-offset: 4px;
+}
+
+.letra-sync .bloque {
+    margin-bottom: 30px;
+}
+
 .letra-sync .etiqueta-coro {
     display: block;
     margin-bottom: 6px;
@@ -26,7 +40,10 @@
     letter-spacing: 3px;
     text-transform: uppercase;
 }
-.letra-sync .coro .linea { font-style: italic; }
+
+.letra-sync .coro .linea {
+    font-style: italic;
+}
 
 .letra-sync .linea {
     padding: 4px 10px;
@@ -37,19 +54,36 @@
     cursor: pointer;
     transition: color .35s, transform .35s, background-color .35s;
 }
-.letra-sync .linea:hover { color: rgba(255, 255, 255, 0.75); }
-.letra-sync .linea.pasada { color: rgba(255, 255, 255, 0.55); }
+
+.letra-sync .linea:hover {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.letra-sync .linea.pasada {
+    color: rgba(255, 255, 255, 0.55);
+}
+
 .letra-sync .linea.activa {
     color: #23c483;
     font-weight: 700;
     transform: scale(1.06);
     background-color: rgba(35, 196, 131, 0.10);
 }
-.letra-sync .linea.siguiente { outline: 2px dashed #23c483; outline-offset: -2px; color: #fff; }
+
+.letra-sync .linea.siguiente {
+    outline: 2px dashed #23c483;
+    outline-offset: -2px;
+    color: #fff;
+}
 
 @media (prefers-reduced-motion: reduce) {
-    .letra-sync .linea { transition: none; }
-    .letra-sync .linea.activa { transform: none; }
+    .letra-sync .linea {
+        transition: none;
+    }
+
+    .letra-sync .linea.activa {
+        transform: none;
+    }
 }
 
 .aviso-sync {
@@ -69,10 +103,28 @@
     color: #d9dcdf;
     font-size: 14px;
 }
-.panel-sync h4 { color: #fff; margin-bottom: 8px; }
-.panel-sync ol { padding-left: 20px; margin-bottom: 12px; line-height: 1.7; }
-.panel-sync .fila { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
-.panel-sync button, .panel-sync select {
+
+.panel-sync h4 {
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.panel-sync ol {
+    padding-left: 20px;
+    margin-bottom: 12px;
+    line-height: 1.7;
+}
+
+.panel-sync .fila {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.panel-sync button,
+.panel-sync select {
     padding: 9px 16px;
     background: #000;
     border: 1px solid #23c483;
@@ -81,8 +133,17 @@
     font: 700 13px Arial, sans-serif;
     cursor: pointer;
 }
-.panel-sync button:hover { background: #23c483; color: #000; }
-.panel-sync button.principal { background: #23c483; color: #000; }
+
+.panel-sync button:hover {
+    background: #23c483;
+    color: #000;
+}
+
+.panel-sync button.principal {
+    background: #23c483;
+    color: #000;
+}
+
 .panel-sync textarea {
     width: 100%;
     min-height: 150px;

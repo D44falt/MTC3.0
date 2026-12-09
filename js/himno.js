@@ -1,14 +1,9 @@
 /* =========================================
-   HIMNO DEL IPN - Letra sincronizada con el audio
-   Modo sincronización: himnoIpn.html?sync
+   HIMNO DEL IPN
 ========================================= */
 
 (() => {
-    /* ---------- 1. LETRA (editable) ----------
-       Cada línea es [español, inglés]. El inglés se muestra al
-       cambiar el sitio a EN (lo aplica js/idioma.js con data-en).
-       Si la grabación repite el coro en otro lugar, agrega o quita
-       un { coro: true, lineas: CORO } en el orden en que suena. */
+    /* ---------- 1. LETRA ---------- */
     const CORO = [
         ["Su libertad", "Its freedom"],
         ["México crea,", "Mexico creates,"],
@@ -43,10 +38,7 @@
         { coro: true, lineas: CORO }
     ];
 
-    /* ---------- 2. TIEMPOS ----------
-       Segundo en que empieza cada línea, en el orden de la letra
-       (en total 8+6+8+6 = 28 valores).
-       Se generan abriendo esta página con  himnoIpn.html?sync  */
+    /* ---------- 2. TIEMPOS ----------*/
     const TIEMPOS = [
         8.40, 12.52, 16.45, 20.63, 24.54, 28.23, 32.37, 36.25,
         40.21, 41.92, 43.95, 45.89, 47.79, 51.75, 55.93, 59.58,
