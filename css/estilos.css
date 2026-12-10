@@ -2611,3 +2611,16 @@ html:has(body.modo-oscuro) {
         transition: none !important;
     }
 }
+
+
+/* =========================================
+   FONDO CON TEXTURA
+========================================= */
+
+:root body.pagina-textura {
+    background-image: url("../img/double-bubble-dark.png") !important;
+    background-size: auto !important;
+    background-position: top left !important;
+    background-repeat: repeat !important;
+    background-attachment: fixed !important;
+}
